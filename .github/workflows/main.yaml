@@ -1,4 +1,5 @@
 on:
+  workflow_dispatch:
   push:
     branches:
       - 'main'
@@ -36,7 +37,8 @@ jobs:
           repository: ghcr.io/${{ github.repository_owner }}
 
   deploy:
-    name: Deploy
+    name: Deploy to Rancher
+    if: github.event_name == 'workflow_dispatch'
     needs: converge
     runs-on: ubuntu-latest
     steps:
