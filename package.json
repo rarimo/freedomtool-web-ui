@@ -12,7 +12,7 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-agent-skills.mjs",
     "analyze": "vite build --mode analyze",
     "preview": "vite preview",
     "lint": "eslint \"{src,config}/**/*.{js,ts,jsx,tsx}\" --cache --fix --max-warnings=0",

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freedom Tool API documentation</title>
+  <meta name="description" content="Authentication, endpoints, request examples, and errors for Freedom Tool’s public evidence API.">
+  <link rel="canonical" href="https://freedomtool.org/developers/api/">
+  <link rel="icon" href="/branding/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/developers/docs.css">
+</head>
+<body>
+  <header>
+    <a href="/">Freedom Tool</a>
+    <nav aria-label="Developer navigation">
+      <a href="/developers/">Developers</a>
+      <a href="/developers/api/" aria-current="page">API docs</a>
+      <a href="/developers/mcp/">MCP server</a>
+      <a href="/developers/sandbox/">Sandbox</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Freedom Tool API documentation</h1>
+<p class="lead">Retrieve published Freedom Tool content with source URLs. Start with the local <a href="/developers/sandbox/">API sandbox</a> or use the live endpoints below.</p>
+<h2>Authentication</h2>
+<p>There is no API key or sign-in step for the public Ask API. Use HTTPS and omit Authorization. Only send public questions. Passport details, wallet keys, identity proofs, and ballots belong outside these requests. Live requests are subject to the hosting provider’s serving limits.</p>
+<h2>Endpoints</h2>
+<ul>
+  <li><code>POST /ask</code> — submit a structured NLWeb v0.55 query.</li>
+  <li><code>GET /ask?query=...</code> — use a URL-encoded plain question for simple lookup.</li>
+  <li><code>POST /mcp</code> — use Streamable HTTP to discover tools and call them. See the <a href="/developers/mcp/">MCP setup guide</a>.</li>
+</ul>
+<h2>Quickstart</h2>
+<pre><code>curl https://freedomtool.org/ask \
+  -H 'Content-Type: application/json' \
+  --data '{
+    "query": {"text": "Where can I create a Freedom Tool poll?"},
+    "prefer": {"mode": "list", "limit": 3},
+    "meta": {"version": "0.55", "remember": false}
+  }'</code></pre>
+<p>Read <code>results[].url</code> and <code>results[].grounding.evidence</code> when present. Cite the returned source. An application-level failure can arrive with HTTP 200, so check <code>_meta.response_type</code> before reading the results.</p>
+<h2>Errors and limits</h2>
+<ul>
+  <li><code>429</code> — slow down and honor <code>Retry-After</code> when supplied.</li>
+  <li><code>503</code>, <code>504</code>, or an <code>UNAVAILABLE</code> response — read the <a href="/">public website</a> or <a href="https://docs.rarimo.com/freedom-tool/">technical documentation</a> directly.</li>
+</ul>
+<p><a href="/openapi.json">Read the OpenAPI specification</a> for the full request and response schemas.</p>
+  </main>
+  <footer><a href="https://github.com/rarimo/freedomtool-web-ui">Website source on GitHub</a></footer>
+</body>
+</html>
