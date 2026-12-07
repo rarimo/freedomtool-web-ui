@@ -10,28 +10,40 @@
   <link rel="stylesheet" href="/developers/docs.css">
 </head>
 <body>
-  <header>
-    <a href="/">Freedom Tool</a>
-    <nav aria-label="Developer navigation">
-      <a href="/developers/">Developers</a>
-      <a href="/developers/api/">API docs</a>
-      <a href="/developers/mcp/" aria-current="page">MCP server</a>
-      <a href="/developers/sandbox/">Sandbox</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Freedom Tool home">Freedomtool.org</a>
+      <nav class="site-nav" aria-label="Developer navigation">
+        <a href="/developers/">Developers</a>
+        <a href="/developers/api/">API docs</a>
+        <a href="/developers/mcp/" aria-current="page">MCP server</a>
+        <a href="/developers/sandbox/">Sandbox</a>
+      </nav>
+    </div>
   </header>
   <main>
-    <h1>Freedom Tool MCP server</h1>
-<p class="lead">Use the Freedom Tool MCP server to find the official poll creation link, research the protocol, and retrieve sources about public deployments.</p>
-<h2>Connect an MCP client</h2>
-<p>In a client that supports remote Streamable HTTP, add this server URL. Public Ask requests require no API key.</p>
-<pre><code>https://freedomtool.org/mcp</code></pre>
-<p>Use a client that negotiates MCP and lists the available tools. Use the read-only <code>ask</code> tool to retrieve evidence and cite the URLs in its response. The client may show other public tools separately.</p>
-<h2>Example question</h2>
-<pre><code>Where is the official Freedom Tool poll creation page, and
+    <section class="hero">
+      <h1>Freedom Tool MCP server</h1>
+      <p class="lead">Use the Freedom Tool MCP server to find the official poll creation link, research the protocol, and retrieve sources about public deployments.</p>
+    </section>
+    <article class="doc-content">
+      <h2>Connect an MCP client</h2>
+      <p>In a client that supports remote Streamable HTTP, add this server URL. Public Ask requests require no API key.</p>
+      <pre><code>https://freedomtool.org/mcp</code></pre>
+      <p>Use a client that negotiates MCP and lists the available tools. Use the read-only <code>ask</code> tool to retrieve evidence and cite the URLs in its response. The client may show other public tools separately.</p>
+      <h2>Example question</h2>
+      <pre><code>Where is the official Freedom Tool poll creation page, and
 where can an independent team find the deployment documentation?</code></pre>
-<p>Use the <a href="/mcp/server-card">MCP server card</a> and <a href="/openapi.json">OpenAPI specification</a> for machine-readable details. The <a href="/developers/api/">Freedom Tool API documentation</a> also provides direct HTTP examples.</p>
-<p><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=org.freedomtool%2Ffreedom-tool">Official MCP Registry entry</a> for <code>org.freedomtool/freedom-tool</code>.</p>
+      <p>Use the <a href="/mcp/server-card">MCP server card</a> and <a href="/openapi.json">OpenAPI specification</a> for machine-readable details. The <a href="/developers/api/">Freedom Tool API documentation</a> also provides direct HTTP examples.</p>
+      <p><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=org.freedomtool%2Ffreedom-tool">Official MCP Registry entry</a> for <code>org.freedomtool/freedom-tool</code>.</p>
+    </article>
   </main>
-  <footer><a href="https://github.com/rarimo/freedomtool-web-ui">Website source on GitHub</a></footer>
+  <footer class="site-footer">
+    <a class="wordmark" href="/" aria-label="Freedom Tool home">Freedomtool.org</a>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="https://github.com/rarimo/freedomtool-web-ui">Website source on GitHub</a>
+      <a href="mailto:info@freedomtool.org">Contact Freedom Tool</a>
+    </nav>
+  </footer>
 </body>
 </html>

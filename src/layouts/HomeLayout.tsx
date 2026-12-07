@@ -1,4 +1,4 @@
-import { Button, Stack, Typography, useTheme } from '@mui/material'
+import { Box, Button, Link, Stack, Typography, useTheme } from '@mui/material'
 import zIndex from '@mui/material/styles/zIndex'
 import { PropsWithChildren } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -79,18 +79,27 @@ function HomeHeader() {
 function HomeFooter() {
   const { palette } = useTheme()
   const { t } = useTranslation()
+  const developerLinks = [
+    { href: '/developers/', label: t('home.developer-links.portal') },
+    { href: '/developers/api/', label: t('home.developer-links.api') },
+    { href: '/developers/mcp/', label: t('home.developer-links.mcp') },
+    { href: '/developers/sandbox/', label: t('home.developer-links.sandbox') },
+    { href: 'https://github.com/rarimo', label: t('home.developer-links.github') },
+  ]
+
   return (
-    <Stack px={6} py={{ xs: 8, md: 12 }} justifyContent='center' width={1}>
-      <Stack
-        justifyContent={{ xs: 'center', md: 'space-between' }}
-        alignItems='center'
-        spacing={4}
-        direction={{ xs: 'column', md: 'row' }}
+    <Box component='footer' px={{ xs: 4, md: 6 }} py={{ xs: 8, md: 12 }} width={1}>
+      <Box
         mx='auto'
         maxWidth={HOME_CONTAINER_WIDTH}
-        width={1}
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr minmax(0, 1.6fr) auto' },
+          columnGap: { md: 8 },
+          rowGap: 6,
+        }}
       >
-        <Stack spacing={{ md: 0.5 }} alignItems={{ xs: 'center', md: 'flex-start' }}>
+        <Stack spacing={0.5} alignItems='flex-start'>
           <AppLogo />
           <Typography
             variant='body5'
@@ -104,7 +113,47 @@ function HomeFooter() {
           </Typography>
         </Stack>
 
-        <Stack alignItems={{ xs: 'center', md: 'flex-end' }} justifyContent='center'>
+        <Box component='nav' aria-labelledby='footer-developers'>
+          <Typography component='h2' id='footer-developers' variant='subtitle6'>
+            {t('home.developer-links.nav-label')}
+          </Typography>
+          <Box
+            component='ul'
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: {
+                xs: 'repeat(auto-fit, minmax(124px, 1fr))',
+                sm: 'repeat(3, 1fr)',
+                md: 'repeat(2, 1fr)',
+              },
+              columnGap: 3,
+              listStyle: 'none',
+              m: 0,
+              p: 0,
+            }}
+          >
+            {developerLinks.map(({ href, label }) => (
+              <Box component='li' key={href}>
+                <Link
+                  href={href}
+                  variant='body5'
+                  color='text.secondary'
+                  underline='hover'
+                  sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    minHeight: 44,
+                    '&:hover': { color: 'text.primary' },
+                  }}
+                >
+                  {label}
+                </Link>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+
+        <Stack alignItems='flex-start'>
           <Typography variant='subtitle6'>{t('home.footer.reach-out-lbl')}</Typography>
           <Typography
             component='a'
@@ -115,7 +164,7 @@ function HomeFooter() {
             {FREEDOM_TOOL_EMAIL}
           </Typography>
         </Stack>
-      </Stack>
-    </Stack>
+      </Box>
+    </Box>
   )
 }

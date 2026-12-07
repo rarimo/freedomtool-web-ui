@@ -10,25 +10,30 @@
   <link rel="stylesheet" href="/developers/docs.css">
 </head>
 <body>
-  <header>
-    <a href="/">Freedom Tool</a>
-    <nav aria-label="Developer navigation">
-      <a href="/developers/">Developers</a>
-      <a href="/developers/api/">API docs</a>
-      <a href="/developers/mcp/">MCP server</a>
-      <a href="/developers/sandbox/" aria-current="page">Sandbox</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Freedom Tool home">Freedomtool.org</a>
+      <nav class="site-nav" aria-label="Developer navigation">
+        <a href="/developers/">Developers</a>
+        <a href="/developers/api/">API docs</a>
+        <a href="/developers/mcp/">MCP server</a>
+        <a href="/developers/sandbox/" aria-current="page">Sandbox</a>
+      </nav>
+    </div>
   </header>
   <main>
-    <h1>Freedom Tool API sandbox</h1>
-<p class="lead">Practice reading a Freedom Tool API response with a local example. The sandbox uses a fixture, needs no API key, and sends no requests. Use the <a href="/developers/api/">API quickstart</a> for the live service.</p>
-<h2>Example request</h2>
-<pre><code>{
+    <section class="hero">
+      <h1>Freedom Tool API sandbox</h1>
+      <p class="lead">Practice reading a Freedom Tool API response with a local example. The sandbox uses a fixture, needs no API key, and sends no requests. Use the <a href="/developers/api/">API quickstart</a> for the live service.</p>
+    </section>
+    <article class="doc-content">
+      <h2>Example request</h2>
+      <pre><code>{
   "query": {"text": "Where can I create a Freedom Tool poll?"},
   "prefer": {"mode": "list", "limit": 1},
   "meta": {"version": "0.55", "remember": false}
 }</code></pre>
-<details class="panel">
+      <details class="panel">
   <summary>Show example response</summary>
   <pre><code>{
   "_meta": {"version": "0.55", "response_type": "answer"},
@@ -41,9 +46,16 @@
   ]
 }</code></pre>
   <p>This shortened response illustrates the fields to read. Use the source URL as the citation and follow the official link for the next step.</p>
-</details>
-<p><a href="/developers/sandbox/ask-example.json">Open the fixture as JSON</a> or <a href="/openapi.json">inspect the live OpenAPI schema</a>.</p>
+      </details>
+      <p><a href="/developers/sandbox/ask-example.json">Open the fixture as JSON</a> or <a href="/openapi.json">inspect the live OpenAPI schema</a>.</p>
+    </article>
   </main>
-  <footer><a href="https://github.com/rarimo/freedomtool-web-ui">Website source on GitHub</a></footer>
+  <footer class="site-footer">
+    <a class="wordmark" href="/" aria-label="Freedom Tool home">Freedomtool.org</a>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="https://github.com/rarimo/freedomtool-web-ui">Website source on GitHub</a>
+      <a href="mailto:info@freedomtool.org">Contact Freedom Tool</a>
+    </nav>
+  </footer>
 </body>
 </html>

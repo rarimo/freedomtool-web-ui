@@ -300,7 +300,8 @@
       "portal": "Developer portal",
       "api": "API documentation",
       "mcp": "MCP server",
-      "github": "Rarimo GitHub"
+      "sandbox": "Sandbox",
+      "github": "GitHub"
     },
     "header": {
       "create-poll-btn": "Create a poll"
