@@ -10,6 +10,8 @@ Freedom Tool is an open-source framework for privacy-preserving, verifiable digi
 
 Organizers set the questions, eligibility rules, and voting period. In supported deployments, voters can prove eligibility with a compatible passport or national ID without publishing their identity.
 
+- [Learning Hub](https://freedomtool.org/learning-hub/) — historical articles about private voting.
+- [Organizer guides](https://freedomtool.org/guides/) for tool selection, eligibility, privacy and self-hosting.
 - [Create a poll](https://freedomtool.org/#/polls/new)
 - [Read the whitepaper](https://freedomtool.org/#/whitepaper)
 - [Explore the developer guides](https://freedomtool.org/developers/)

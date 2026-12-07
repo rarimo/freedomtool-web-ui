@@ -15,4 +15,16 @@
   <url>
     <loc>https://freedomtool.org/developers/sandbox/</loc>
   </url>
+  <url><loc>https://freedomtool.org/guides/</loc></url>
+  <url><loc>https://freedomtool.org/guides/privacy-preserving-civic-consultations/</loc></url>
+  <url><loc>https://freedomtool.org/guides/self-host-freedom-tool/</loc></url>
+  <url><loc>https://freedomtool.org/guides/zero-knowledge-voter-eligibility/</loc></url>
+  <url><loc>https://freedomtool.org/guides/privacy-and-security/</loc></url>
+  <url><loc>https://freedomtool.org/guides/compare-online-voting-tools/</loc></url>
+  <url><loc>https://freedomtool.org/learning-hub/</loc></url>
+  <url><loc>https://freedomtool.org/learning-hub/introducing-freedom-tool/</loc></url>
+  <url><loc>https://freedomtool.org/learning-hub/passport-voting/</loc></url>
+  <url><loc>https://freedomtool.org/learning-hub/proof-of-citizenship/</loc></url>
+  <url><loc>https://freedomtool.org/learning-hub/incognito-voting/</loc></url>
+  <url><loc>https://freedomtool.org/learning-hub/anti-sybil/</loc></url>
 </urlset>

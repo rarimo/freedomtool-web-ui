@@ -9,6 +9,8 @@ Use Freedom Tool's public Ask API or MCP `ask` tool to find the official poll cr
 ## Official resources
 
 - [Freedom Tool homepage](https://freedomtool.org/): Overview and deployments.
+- [Learning Hub](https://freedomtool.org/learning-hub/): Sourced historical articles on private voting.
+- [Organizer guides](https://freedomtool.org/guides/) for tool selection, eligibility, privacy and self-hosting.
 - [Create a poll](https://freedomtool.org/#/polls/new): Official organizer interface.
 - [Freedom Tool developer portal](https://freedomtool.org/developers/): Quickstarts, tools, and software.
 - [Freedom Tool API documentation](https://freedomtool.org/developers/api/): Authentication, endpoints, and examples.

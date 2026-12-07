@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From a local build to a pilot ballot | Freedom Tool</title><meta name="description" content="How to move from a local Freedom Tool build to a pilot ballot with a tally that an independent observer can check."><link rel="canonical" href="https://freedomtool.org/guides/self-host-freedom-tool/"><link rel="stylesheet" href="/learning-hub/blog.css"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "From a local build to a pilot ballot",
+  "description": "How to move from a local Freedom Tool build to a pilot ballot with a tally that an independent observer can check.",
+  "mainEntityOfPage": "https://freedomtool.org/guides/self-host-freedom-tool/",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://freedomtool.org/learning-hub/"
+  }
+}</script></head><body><div class="wrap"><header class="mast"><a class="brand" href="/"><img src="/branding/freedom-tool.svg" alt="Freedom Tool"></a><nav aria-label="Main navigation"><a href="/learning-hub/">Learning Hub</a></nav></header><main><section class="article-page" id="self-host-freedom-tool"><a class="back" href="/learning-hub/">← All articles</a><article class="story"><div class="editorial-cover paper" aria-hidden="true"><img src="/images/how-it-works/polls-light.png" alt=""><small>Freedom Tool</small><strong>Running a pilot ballot</strong></div><div class="meta">Infrastructure</div><h1>From a local build to a pilot ballot</h1><p class="credit">Freedom Tool editorial draft · 7 December 2026</p><p class="lead">The first milestone in a self-hosted deployment is easy to recognize: the organizer page loads on your machine. The second takes an independent observer. Can that person follow a ballot from its published rules to the same tally your interface displays?</p><h2>Build the reference interface</h2>
+<p>Start with Git and Node.js 22.14. The repository includes Yarn 4.7.0. This example pins the web interface so your team can reproduce the same version.</p><pre><code>git clone https://github.com/rarimo/freedomtool-web-ui.git
+cd freedomtool-web-ui
+git checkout e857c13c3a170facce85f5ade504975562d355db
+cp .env-staging .env
+node .yarn/releases/yarn-4.7.0.cjs install --immutable --mode=skip-build
+node .yarn/releases/yarn-4.7.0.cjs type-check
+node .yarn/releases/yarn-4.7.0.cjs build
+node .yarn/releases/yarn-4.7.0.cjs preview --host 127.0.0.1</code></pre><p>Open the local URL printed by Vite and append <code>/#/polls/new</code>. A successful web build produces <code>dist/</code>. The preview serves those files from your machine. The installation command skips package lifecycle scripts, including the release-tool download. This walkthrough covers the web interface.</p>
+<h2>Connect a pilot environment</h2>
+<p>The example environment refers to shared services. For an independent deployment, configure the API and IPFS endpoints, document-specific voting contracts, proposal state contract, and mobile app link for the same pilot network. Set the public web origin before rebuilding. Values prefixed with VITE_ are public browser configuration. Keep signing keys outside the frontend.</p><p>Match the contract addresses and network to the mobile client and identity registry. Record the client version, deployed contract addresses, supported documents and relayer endpoint. <a href="https://docs.rarimo.com/freedom-tool/smart-contracts-reference/">Voting contract reference</a></p>
+<h2>Rehearse a ballot from creation to tally</h2>
+<p>Example organizer brief: “Which evening should we hold the assembly?” Choices: Tuesday or Thursday. Set an opening and closing time with a time zone. Choose an eligibility rule supported by the pilot’s document configuration. Use a test environment and consenting testers.</p><p>Open the ballot on a supported phone. Check that an eligible participant can vote, an ineligible participant cannot, and a repeat submission under the same registered identity cannot add a second vote. Have a second observer independently tally the accepted choices and compare them with the interface. Record the ballot identifier and the records they checked.</p>
+<h2>What the pilot establishes</h2>
+<p>Loading the website verifies the web build. A completed ballot requires the registry, mobile proof flow, storage, relayer and contracts to work together. Record the result of each check for the deployment you intend to operate.</p></article></section></main><footer class="foot"><a href="/learning-hub/">Freedom Tool Learning Hub</a></footer></div><script defer src="/learning-hub/blog.js"></script></body></html>

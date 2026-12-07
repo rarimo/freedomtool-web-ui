@@ -61,7 +61,10 @@ function HomeHeader() {
         alignItems='center'
       >
         <AppLogo />
-        <Stack spacing={3} direction='row'>
+        <Stack spacing={{ xs: 1, sm: 3 }} direction='row' alignItems='center'>
+          <Link href='/learning-hub/' variant='body5' color='text.primary' underline='hover'>
+            {t('home.header.learning-hub')}
+          </Link>
           <Button
             {...getCreatePollLinkProps()}
             size='small'
