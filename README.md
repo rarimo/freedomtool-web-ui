@@ -1,5 +1,13 @@
 # Freedom Tool Web UI
 
+## Organizer guides
+
+- [How to run a privacy-preserving civic consultation online](public/guides/privacy-preserving-civic-consultations/index.html)
+- [Self-host the Freedom Tool web interface](public/guides/self-host-freedom-tool/index.html)
+- [How zero-knowledge voter eligibility works](public/guides/zero-knowledge-voter-eligibility/index.html)
+- [Privacy and security in a Freedom Tool ballot](public/guides/privacy-and-security/index.html)
+- [Choosing an online voting tool for a civic ballot](public/guides/compare-online-voting-tools/index.html)
+
 ## Developer resources
 
 - [Freedom Tool developer portal](https://freedomtool.org/developers/)
