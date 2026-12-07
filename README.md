@@ -2,7 +2,9 @@
 
 ## Developer resources
 
-Read the [Freedom Tool developer portal](https://freedomtool.org/developers/), [API documentation](https://freedomtool.org/developers/api/), and [MCP connection guide](https://freedomtool.org/developers/mcp/).
+- [Freedom Tool developer portal](https://freedomtool.org/developers/)
+- [Freedom Tool API documentation](https://freedomtool.org/developers/api/) for public Ask endpoints and request examples.
+- [Freedom Tool MCP server](https://freedomtool.org/developers/mcp/) for client setup and tool discovery.
 
 The [Agent Skills collection](skills/) covers poll planning, deployment research, and voter guidance. Discover the skills from GitHub with `npx skills add rarimo/freedomtool-web-ui --list`, or install a particular skill with `npx skills add rarimo/freedomtool-web-ui --skill freedom-tool-poll-planning`. The website build publishes the same skill files and generates the [Agent Skills index](https://freedomtool.org/.well-known/agent-skills/index.json).
 
