@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>
-  <title>Freedom Tool</title>
+  <title>Freedom Tool | Privacy-Preserving Digital Voting</title>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=no">
 
   <meta content="IE=edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls.">
-  <link rel="canonical" href="<%- host %>/">
+  <meta name="keywords" content="privacy-preserving digital voting, civic polls">
+  <link rel="canonical" href="<%- canonicalHost %>/">
+  <link rel="alternate" type="text/markdown" href="/index.md">
+  <link rel="api-catalog" href="/.well-known/api-catalog">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Freedom Tool",
-      "url": "<%- host %>/",
+      "url": "<%- canonicalHost %>/",
       "description": "Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls.",
-      "applicationCategory": "Civic technology"
+      "applicationCategory": "Civic technology",
+      "keywords": ["privacy-preserving digital voting", "civic polls"],
+      "sameAs": ["https://github.com/rarimo/freedomtool-web-ui"]
     }
   </script>
   <meta name="msapplication-TileColor" content="#366e24">
@@ -27,7 +32,7 @@
 
   <meta property="og:title" content="Freedom Tool" data-rh="true">
   <meta property="og:description" content="Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls." data-rh="true">
-  <meta property="og:url" content="<%- host %>" data-rh="true">
+  <meta property="og:url" content="<%- canonicalHost %>/" data-rh="true">
   <meta property="og:image" content="<%- host %>/branding/og-image.png" data-rh="true">
   <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
@@ -70,7 +75,11 @@
       <ul>
         <li><a href="/#/polls/new">Create a poll</a> (requires JavaScript)</li>
         <li><a href="/#/whitepaper">Read the Freedom Tool whitepaper</a></li>
-        <li><a href="https://docs.rarimo.com/freedom-tool/">Read the developer documentation</a></li>
+        <li><a href="/developers/">Freedom Tool developer portal</a></li>
+        <li><a href="/developers/api/">Freedom Tool API documentation</a></li>
+        <li><a href="/developers/mcp/">Freedom Tool MCP server</a></li>
+        <li><a href="https://github.com/rarimo">Rarimo GitHub organization</a></li>
+        <li><a href="https://github.com/rarimo/freedomtool-web-ui">Freedom Tool website source</a></li>
         <li><a href="https://github.com/rarimo/passport-voting-contracts">Browse the open-source voting contracts</a></li>
       </ul>
     </main>

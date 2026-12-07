@@ -295,6 +295,13 @@
     "save-btn": "Save"
   },
   "home": {
+    "developer-links": {
+      "nav-label": "Developer resources",
+      "portal": "Developer portal",
+      "api": "API documentation",
+      "mcp": "MCP server",
+      "github": "Rarimo GitHub"
+    },
     "header": {
       "create-poll-btn": "Create a poll"
     },

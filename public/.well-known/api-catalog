@@ -1,0 +1,13 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://freedomtool.org/.well-known/api-catalog",
+      "item": [{"href": "https://freedomtool.org/ask"}]
+    },
+    {
+      "anchor": "https://freedomtool.org/ask",
+      "service-desc": [{"href": "https://freedomtool.org/openapi.json", "type": "application/json"}],
+      "service-doc": [{"href": "https://freedomtool.org/developers/api/", "type": "text/html"}]
+    }
+  ]
+}

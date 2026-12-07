@@ -3,4 +3,16 @@
   <url>
     <loc>https://freedomtool.org/</loc>
   </url>
+  <url>
+    <loc>https://freedomtool.org/developers/</loc>
+  </url>
+  <url>
+    <loc>https://freedomtool.org/developers/api/</loc>
+  </url>
+  <url>
+    <loc>https://freedomtool.org/developers/mcp/</loc>
+  </url>
+  <url>
+    <loc>https://freedomtool.org/developers/sandbox/</loc>
+  </url>
 </urlset>

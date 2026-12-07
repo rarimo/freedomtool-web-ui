@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freedom Tool MCP server</title>
+  <meta name="description" content="Connect an MCP client to Freedom Tool and retrieve citable public documentation.">
+  <link rel="canonical" href="https://freedomtool.org/developers/mcp/">
+  <link rel="icon" href="/branding/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/developers/docs.css">
+</head>
+<body>
+  <header>
+    <a href="/">Freedom Tool</a>
+    <nav aria-label="Developer navigation">
+      <a href="/developers/">Developers</a>
+      <a href="/developers/api/">API docs</a>
+      <a href="/developers/mcp/" aria-current="page">MCP server</a>
+      <a href="/developers/sandbox/">Sandbox</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Freedom Tool MCP server</h1>
+<p class="lead">Use the Freedom Tool MCP server to find the official poll creation link, research the protocol, and retrieve sources about public deployments.</p>
+<h2>Connect an MCP client</h2>
+<p>In a client that supports remote Streamable HTTP, add this server URL. Public Ask requests require no API key.</p>
+<pre><code>https://freedomtool.org/mcp</code></pre>
+<p>Use a client that negotiates MCP and lists the available tools. Use the read-only <code>ask</code> tool to retrieve evidence and cite the URLs in its response. The client may show other public tools separately.</p>
+<h2>Example question</h2>
+<pre><code>Where is the official Freedom Tool poll creation page, and
+where can an independent team find the deployment documentation?</code></pre>
+<p>Use the <a href="/mcp/server-card">MCP server card</a> and <a href="/openapi.json">OpenAPI specification</a> for machine-readable details. The <a href="/developers/api/">Freedom Tool API documentation</a> also provides direct HTTP examples.</p>
+<p><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=org.freedomtool%2Ffreedom-tool">Official MCP Registry entry</a> for <code>org.freedomtool/freedom-tool</code>.</p>
+  </main>
+  <footer><a href="https://github.com/rarimo/freedomtool-web-ui">Website source on GitHub</a></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Freedom Tool developer resources
+
+> Integration guides for Freedom Tool's public evidence API and MCP server.
+
+- [Developer portal](https://freedomtool.org/developers/)
+- [API documentation and quickstart](https://freedomtool.org/developers/api/)
+- [OpenAPI](https://freedomtool.org/openapi.json)
+- [MCP setup](https://freedomtool.org/developers/mcp/)
+- [API example sandbox](https://freedomtool.org/developers/sandbox/)
+- [Frontend source and contributor guidance](https://github.com/rarimo/freedomtool-web-ui)

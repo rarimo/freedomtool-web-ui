@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "version": "0.55",
+    "response_type": "answer"
+  },
+  "results": [
+    {
+      "name": "Freedom Tool",
+      "url": "https://freedomtool.org/",
+      "description": "Create a poll at https://freedomtool.org/#/polls/new."
+    }
+  ]
+}
