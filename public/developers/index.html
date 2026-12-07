@@ -10,36 +10,52 @@
   <link rel="stylesheet" href="/developers/docs.css">
 </head>
 <body>
-  <header>
-    <a href="/">Freedom Tool</a>
-    <nav aria-label="Developer navigation">
-      <a href="/developers/" aria-current="page">Developers</a>
-      <a href="/developers/api/">API docs</a>
-      <a href="/developers/mcp/">MCP server</a>
-      <a href="/developers/sandbox/">Sandbox</a>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="/" aria-label="Freedom Tool home">Freedomtool.org</a>
+      <nav class="site-nav" aria-label="Developer navigation">
+        <a href="/developers/" aria-current="page">Developers</a>
+        <a href="/developers/api/">API docs</a>
+        <a href="/developers/mcp/">MCP server</a>
+        <a href="/developers/sandbox/">Sandbox</a>
+      </nav>
+    </div>
   </header>
   <main>
-    <h1>Freedom Tool Developers</h1>
-<p class="lead">Freedom Tool is an open-source framework for privacy-preserving digital voting. Use the public API to retrieve published project information, or use the open-source code to build an independent voting deployment.</p>
-<h2>Start with the public API</h2>
-<ol>
-  <li><a href="/developers/sandbox/">Open the API sandbox</a> and review an example response.</li>
-  <li>Follow the <a href="/developers/api/">Freedom Tool API quickstart</a> for authentication, endpoint details, and example requests.</li>
-  <li>Connect an agent through the <a href="/developers/mcp/">Freedom Tool MCP server</a>, or fetch the <a href="/.well-known/agent-skills/index.json">Agent Skills index</a>.</li>
-</ol>
-<h2>Authentication and API keys</h2>
-<p>Public evidence lookup through Ask uses anonymous access. No account or API key is required. The API returns published content and cannot create or cast a poll. The poll creation app has a separate wallet connection flow.</p>
-<h2>Build a voting deployment</h2>
-<ul>
-  <li><a href="/#/polls/new">Official poll creation app</a></li>
-  <li><a href="/#/whitepaper">Freedom Tool whitepaper</a></li>
-  <li><a href="https://docs.rarimo.com/freedom-tool/">Rarimo technical documentation</a></li>
-  <li><a href="https://github.com/rarimo/passport-voting-contracts">Voting contracts</a> and <a href="https://github.com/rarimo">Rarimo GitHub organization</a></li>
-</ul>
-<h2>Agent Skills</h2>
-<p>Use the <a href="/.well-known/agent-skills/index.json">versioned index</a> for artifact URLs and SHA-256 digests. The <a href="https://github.com/rarimo/freedomtool-web-ui/tree/main/skills">skill collection on GitHub</a> covers poll planning, deployment research, and voter guidance.</p>
+    <section class="hero">
+      <h1>Freedom Tool Developers</h1>
+      <p class="lead">Freedom Tool is an open-source framework for privacy-preserving digital voting. Use the public API to retrieve published project information, or use the open-source code to build an independent voting deployment.</p>
+      <div class="actions">
+        <a class="pill pill-primary" href="/developers/api/#quickstart">Read the API quickstart</a>
+        <a class="pill" href="https://github.com/rarimo">View GitHub</a>
+      </div>
+    </section>
+    <article class="doc-content">
+      <h2>Developer resources</h2>
+      <ul class="resource-grid">
+        <li><a class="resource-card" href="/developers/api/"><strong>API documentation</strong><span>Explore endpoints, authentication, and example requests.</span></a></li>
+        <li><a class="resource-card" href="/developers/mcp/"><strong>MCP server</strong><span>Connect an agent to Freedom Tool’s public sources.</span></a></li>
+        <li><a class="resource-card" href="/developers/sandbox/"><strong>API sandbox</strong><span>Walk through an example request and response.</span></a></li>
+      </ul>
+      <h2>Authentication and API keys</h2>
+      <p>Public evidence lookup through Ask uses anonymous access. No account or API key is required. The API returns published content and cannot create or cast a poll. The poll creation app has a separate wallet connection flow.</p>
+      <h2>Build a voting deployment</h2>
+      <ul>
+        <li><a href="/#/polls/new">Official poll creation app</a></li>
+        <li><a href="/#/whitepaper">Freedom Tool whitepaper</a></li>
+        <li><a href="https://docs.rarimo.com/freedom-tool/">Rarimo technical documentation</a></li>
+        <li><a href="https://github.com/rarimo/passport-voting-contracts">Voting contracts</a> and <a href="https://github.com/rarimo">Rarimo GitHub organization</a></li>
+      </ul>
+      <h2>Agent Skills</h2>
+      <p>Use the <a href="/.well-known/agent-skills/index.json">versioned index</a> for artifact URLs and SHA-256 digests. The <a href="https://github.com/rarimo/freedomtool-web-ui/tree/main/skills">skill collection on GitHub</a> covers poll planning, deployment research, and voter guidance.</p>
+    </article>
   </main>
-  <footer><a href="https://github.com/rarimo/freedomtool-web-ui">Website source on GitHub</a></footer>
+  <footer class="site-footer">
+    <a class="wordmark" href="/" aria-label="Freedom Tool home">Freedomtool.org</a>
+    <nav class="footer-links" aria-label="Project links">
+      <a href="https://github.com/rarimo/freedomtool-web-ui">Website source on GitHub</a>
+      <a href="mailto:info@freedomtool.org">Contact Freedom Tool</a>
+    </nav>
+  </footer>
 </body>
 </html>
