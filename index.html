@@ -9,16 +9,19 @@
   <meta content="IE=edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls.">
   <meta name="keywords" content="privacy-preserving digital voting, civic polls">
-  <link rel="canonical" href="<%- host %>/">
+  <link rel="canonical" href="<%- canonicalHost %>/">
+  <link rel="alternate" type="text/markdown" href="/index.md">
+  <link rel="api-catalog" href="/.well-known/api-catalog">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Freedom Tool",
-      "url": "<%- host %>/",
+      "url": "<%- canonicalHost %>/",
       "description": "Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls.",
       "applicationCategory": "Civic technology",
-      "keywords": ["privacy-preserving digital voting", "civic polls"]
+      "keywords": ["privacy-preserving digital voting", "civic polls"],
+      "sameAs": ["https://github.com/rarimo/freedomtool-web-ui"]
     }
   </script>
   <meta name="msapplication-TileColor" content="#366e24">
@@ -29,7 +32,7 @@
 
   <meta property="og:title" content="Freedom Tool" data-rh="true">
   <meta property="og:description" content="Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls." data-rh="true">
-  <meta property="og:url" content="<%- host %>" data-rh="true">
+  <meta property="og:url" content="<%- canonicalHost %>/" data-rh="true">
   <meta property="og:image" content="<%- host %>/branding/og-image.png" data-rh="true">
   <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
@@ -76,6 +79,7 @@
         <li><a href="/developers/api/">Freedom Tool API documentation</a></li>
         <li><a href="/developers/mcp/">Freedom Tool MCP server</a></li>
         <li><a href="https://github.com/rarimo">Rarimo GitHub organization</a></li>
+        <li><a href="https://github.com/rarimo/freedomtool-web-ui">Freedom Tool website source</a></li>
         <li><a href="https://github.com/rarimo/passport-voting-contracts">Browse the open-source voting contracts</a></li>
       </ul>
     </main>

@@ -81,7 +81,12 @@ export default defineConfig(({ mode }) => {
         minify: true,
         entry: '/src/main.tsx',
         inject: {
-          data: { host: env.VITE_APP_HOST_URL },
+          data: {
+            host: env.VITE_APP_HOST_URL,
+            canonicalHost: env.VITE_APP_HOST_URL === 'https://freedomtool-ui-fmccp.ondigitalocean.app'
+              ? 'https://freedomtool.org'
+              : env.VITE_APP_HOST_URL,
+          },
         },
       }),
       ...(isLocalDevelopment

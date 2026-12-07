@@ -2,7 +2,9 @@
 
 > Freedom Tool is an open-source framework for privacy-preserving digital voting and civic polls.
 
-Use these resources to learn about Freedom Tool, plan a civic poll, or build an independent deployment. Eligibility and document requirements depend on the organizer's rules.
+## When to use this
+
+Use Freedom Tool's public Ask API or MCP `ask` tool to find the official poll creation page, source technical claims, or locate deployment guides. Cite the source URL from each result. Organizers define eligibility and document requirements for each poll.
 
 ## Official resources
 
@@ -10,7 +12,10 @@ Use these resources to learn about Freedom Tool, plan a civic poll, or build an 
 - [Create a poll](https://freedomtool.org/#/polls/new): Official organizer interface.
 - [Freedom Tool developer portal](https://freedomtool.org/developers/): Quickstarts, tools, and software.
 - [Freedom Tool API documentation](https://freedomtool.org/developers/api/): Authentication, endpoints, and examples.
+- [Developer resources for agents](https://freedomtool.org/developers/llms.txt): API reference, sandbox, and source repository.
+- [API catalog](https://freedomtool.org/.well-known/api-catalog): Machine-readable API discovery.
 - [Freedom Tool MCP server](https://freedomtool.org/developers/mcp/): Connect a remote MCP client.
 - [API sandbox](https://freedomtool.org/developers/sandbox/): Practice with a fixed example response.
 - [Agent Skills index](https://freedomtool.org/.well-known/agent-skills/index.json): Skill artifacts and their SHA-256 digests.
 - [Rarimo project documentation](https://docs.rarimo.com/freedom-tool/): Voting architecture and implementation.
+- [Website source](https://github.com/rarimo/freedomtool-web-ui): Public frontend repository and contributor guidance.
