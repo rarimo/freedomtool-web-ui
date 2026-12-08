@@ -1,0 +1,66 @@
+diff --git a/test/voting/Voting.test.ts b/test/voting/Voting.test.ts
+index 6b2e80c..f9e472e 100644
+--- a/test/voting/Voting.test.ts
++++ b/test/voting/Voting.test.ts
+@@ -113,6 +113,61 @@ describe("Voting", () => {
+   }
+ 
+   describe("#vote", () => {
++    it("recounts a closed single-choice pilot from every accepted event", async () => {
++      const start = await time.latest();
++      const question = "Which evening should we hold the assembly?";
++      const choices = ["Tuesday", "Thursday"];
++      const creation = await proposalsState.createProposal({
++        startTimestamp: start, duration: 3600, multichoice: 0, acceptedOptions: [3],
++        description: JSON.stringify({ question, choices }),
++        votingWhitelist: [await voting.getAddress()], votingWhitelistData: [getVotingConfig()],
++      });
++      const receipt = await creation.wait();
++      if (!receipt) throw new Error("Missing creation receipt");
++
++      const proof: AQueryProofExecutor.ProofPointsStruct = {
++        a: [0, 0], b: [[0, 0], [0, 0]], c: [0, 0],
++      };
++      async function submit(nullifier: number, citizenship: number, choice: number) {
++        const payload = ethers.AbiCoder.defaultAbiCoder().encode(
++          ["uint256", "uint256[]", "tuple(uint256,uint256,uint256)"],
++          [1, [choice], [nullifier, citizenship, 123456]],
++        );
++        return voting.execute(ethers.id("local mock registration root"), await getCurrentDate(), payload, proof);
++      }
++      await (await submit(1, 0x554b52, 1)).wait();
++      await (await submit(2, 0x47454f, 2)).wait();
++      await (await submit(3, 0x47454f, 1)).wait();
++      await expect(submit(1, 0x554b52, 1)).to.be.reverted;
++      await expect(submit(4, 0x465241, 2)).to.be.revertedWith("Voting: citizenship is not whitelisted");
++      await time.increaseTo(start + 3600);
++      await expect(submit(5, 0x47454f, 1)).to.be.revertedWith("ProposalsState: proposal is not started");
++
++      const end = await ethers.provider.getBlock("latest");
++      if (!end) throw new Error("Missing closing block");
++      const observer = proposalsState.connect(ethers.provider);
++      const info = await observer.getProposalInfo(1, { blockTag: end.number });
++      expect(info.status).to.equal(3);
++      const labels = JSON.parse(info.config.description).choices;
++      expect(labels).to.deep.equal(choices);
++      const events = await observer.queryFilter(observer.filters.VoteCast(1), receipt.blockNumber, end.number);
++      const counts = [0n, 0n];
++      for (const event of events) {
++        const [mask] = event.args.vote;
++        expect([1n, 2n]).to.include(mask);
++        counts[mask === 1n ? 0 : 1]++;
++      }
++      expect(events).to.have.length(3);
++      expect(counts).to.deep.equal([2n, 1n]);
++      expect(info.votingResults[0]).to.deep.equal([...counts, 0n, 0n, 0n, 0n, 0n, 0n]);
++      console.log(JSON.stringify({
++        network: "local Hardhat", chainId: String((await ethers.provider.getNetwork()).chainId),
++        proposalId: 1, contract: await observer.getAddress(), fromBlock: receipt.blockNumber,
++        toBlock: end.number, closingBlockHash: end.hash, creationTx: receipt.hash,
++        question, accepted: events.length, totals: Object.fromEntries(labels.map((label: string, i: number) => [label, Number(counts[i])])),
++      }));
++    });
++
+     it("should vote", async () => {
+       const proposalConfig: ProposalsState.ProposalConfigStruct = {
+         startTimestamp: await time.latest(),

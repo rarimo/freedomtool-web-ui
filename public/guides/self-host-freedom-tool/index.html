@@ -1,26 +1,94 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From a local build to a pilot ballot | Freedom Tool</title><meta name="description" content="How to move from a local Freedom Tool build to a pilot ballot with a tally that an independent observer can check."><link rel="canonical" href="https://freedomtool.org/guides/self-host-freedom-tool/"><link rel="stylesheet" href="/learning-hub/blog.css"><script type="application/ld+json">{
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to self-host Freedom Tool and verify a pilot ballot | Freedom Tool</title><meta name="description" content="How to move from a local Freedom Tool build to a pilot ballot with a tally that an independent observer can check."><link rel="canonical" href="https://freedomtool.org/guides/self-host-freedom-tool/"><link rel="stylesheet" href="/learning-hub/blog.css"><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "From a local build to a pilot ballot",
+  "headline": "How to self-host Freedom Tool and verify a pilot ballot",
   "description": "How to move from a local Freedom Tool build to a pilot ballot with a tally that an independent observer can check.",
   "mainEntityOfPage": "https://freedomtool.org/guides/self-host-freedom-tool/",
   "isPartOf": {
     "@type": "Blog",
     "url": "https://freedomtool.org/learning-hub/"
   }
-}</script></head><body><div class="wrap"><header class="mast"><a class="brand" href="/"><img src="/branding/freedom-tool.svg" alt="Freedom Tool"></a><nav aria-label="Main navigation"><a href="/learning-hub/">Learning Hub</a></nav></header><main><section class="article-page" id="self-host-freedom-tool"><a class="back" href="/learning-hub/">← All articles</a><article class="story"><div class="editorial-cover paper" aria-hidden="true"><img src="/images/how-it-works/polls-light.png" alt=""><small>Freedom Tool</small><strong>Running a pilot ballot</strong></div><div class="meta">Infrastructure</div><h1>From a local build to a pilot ballot</h1><p class="credit">Freedom Tool editorial draft · 7 December 2026</p><p class="lead">The first milestone in a self-hosted deployment is easy to recognize: the organizer page loads on your machine. The second takes an independent observer. Can that person follow a ballot from its published rules to the same tally your interface displays?</p><h2>Build the reference interface</h2>
+}</script></head><body><div class="wrap"><header class="mast"><a class="brand" href="/"><img src="/branding/freedom-tool.svg" alt="Freedom Tool"></a><nav aria-label="Main navigation"><a href="/learning-hub/">Learning Hub</a></nav></header><main><section class="article-page" id="self-host-freedom-tool"><a class="back" href="/learning-hub/">← All articles</a><article class="story"><div class="editorial-cover paper" aria-hidden="true"><img src="/images/how-it-works/polls-light.png" alt=""><small>Freedom Tool</small><strong>Running a pilot ballot</strong></div><div class="meta">Infrastructure</div><h1>How to self-host Freedom Tool and verify a pilot ballot</h1><p class="credit">Freedom Tool editorial draft · 7 December 2026</p><p class="lead">The first milestone in a self-hosted deployment is easy to recognize: the organizer page loads on your machine. The second takes an independent observer. Can that person follow a ballot from its published rules to the same tally your interface displays?</p><h2 id="fit">Can my group use this?</h2>
+<p>For a rehearsal, one organizer with Git, Node.js, npm and a laptop can create a ballot, close it and check every accepted vote. The local example uses synthetic credentials and spends no real funds. <a href="#diy">Start with the DIY ballot</a> if you want to see how the count works before setting up the web interface.</p>
+<p>For a ballot with people, the group needs a supported NFC phone and document for each participating voter, a compatible mobile client, an organizer wallet, and working storage, registry and relayer services. No phone or physical document was tested in this rehearsal. Record which phone, app release and document type worked for your group, who could not participate, elapsed setup time and actual fees before opening participation more widely.</p>
+<h2>Build the reference interface</h2>
 <p>Start with Git and Node.js 22.14. The repository includes Yarn 4.7.0. This example pins the web interface so your team can reproduce the same version.</p><pre><code>git clone https://github.com/rarimo/freedomtool-web-ui.git
 cd freedomtool-web-ui
-git checkout e857c13c3a170facce85f5ade504975562d355db
+git checkout e10bacc92d1fcbdbcf6312cc57e4bbf53bf89da0
 cp .env-staging .env
 node .yarn/releases/yarn-4.7.0.cjs install --immutable --mode=skip-build
 node .yarn/releases/yarn-4.7.0.cjs type-check
 node .yarn/releases/yarn-4.7.0.cjs build
-node .yarn/releases/yarn-4.7.0.cjs preview --host 127.0.0.1</code></pre><p>Open the local URL printed by Vite and append <code>/#/polls/new</code>. A successful web build produces <code>dist/</code>. The preview serves those files from your machine. The installation command skips package lifecycle scripts, including the release-tool download. This walkthrough covers the web interface.</p>
+node .yarn/releases/yarn-4.7.0.cjs preview --host 127.0.0.1</code></pre><p>With Node.js 22.14.0, the clean install, type check and build completed on December 8, 2026. Open the local URL printed by Vite and append <code>/#/polls/new</code>. The organizer route should display “Connect your wallet.” You can reach this checkpoint without signing anything. A successful web build produces <code>dist/</code>. The preview serves those files from your machine. The installation command skips package lifecycle scripts, including the release-tool download. This walkthrough covers the web interface.</p>
 <h2>Connect a pilot environment</h2>
 <p>The example environment refers to shared services. For an independent deployment, configure the API and IPFS endpoints, document-specific voting contracts, proposal state contract, and mobile app link for the same pilot network. Set the public web origin before rebuilding. Values prefixed with VITE_ are public browser configuration. Keep signing keys outside the frontend.</p><p>Match the contract addresses and network to the mobile client and identity registry. Record the client version, deployed contract addresses, supported documents and relayer endpoint. <a href="https://docs.rarimo.com/freedom-tool/smart-contracts-reference/">Voting contract reference</a></p>
+<h2>What you operate</h2>
+<p>The web build gives you the files in <code>dist/</code>. Serve them at your pilot’s HTTPS origin. The staging example sets <code>VITE_ENV=development</code>, which selects Q Testnet (35443) in this client. The production configuration selects Gnosis (100). Changing the RPC alone leaves the wallet, voting contracts and mobile client pointing at potentially different deployments.</p>
+<ul><li><strong>Organizer.</strong> Set the web origin and verify the organizer wallet is on the pilot chain. Record the proposal-state address and the passport or ID-card voting address allowed for this ballot.</li><li><strong>Services.</strong> Identify who operates the API, voting relayer, IPFS upload and retrieval endpoints, and the identity registry used by the mobile client. Test the ballot link on the intended mobile release. A local web server can still send requests to shared services.</li><li><strong>Observer.</strong> Give the observer the chain ID, contract address, proposal ID, ordered question and option text, and creation transaction. At close, add a finalized block number and hash. The observer can use their own RPC provider without the organizer wallet.</li></ul>
+<p><a href="https://github.com/rarimo/freedomtool-web-ui/blob/e10bacc92d1fcbdbcf6312cc57e4bbf53bf89da0/src/config.ts">Client settings</a> · <a href="https://github.com/rarimo/freedomtool-web-ui/blob/e10bacc92d1fcbdbcf6312cc57e4bbf53bf89da0/src/constants/network-config.ts">Network selection</a></p>
 <h2>Rehearse a ballot from creation to tally</h2>
 <p>Example organizer brief: “Which evening should we hold the assembly?” Choices: Tuesday or Thursday. Set an opening and closing time with a time zone. Choose an eligibility rule supported by the pilot’s document configuration. Use a test environment and consenting testers.</p><p>Open the ballot on a supported phone. Check that an eligible participant can vote, an ineligible participant cannot, and a repeat submission under the same registered identity cannot add a second vote. Have a second observer independently tally the accepted choices and compare them with the interface. Record the ballot identifier and the records they checked.</p>
+<h2 id="diy">DIY: run a complete ballot on your laptop</h2>
+<p>For a first rehearsal, use the contract repository’s in-memory Hardhat network. Its fixture deploys proposal and voting contracts with a mock registry and proof verifier. The example creates a one-hour ballot in simulated time. A read-only connection recounts all accepted events after closing. Download the <a href="./observer-test.patch" download>observer test patch</a> to your Downloads directory, then run:</p>
+<pre><code>git clone https://github.com/rarimo/passport-voting-contracts.git
+cd passport-voting-contracts
+git checkout 2f08ab93f7a9c308277e85ea204e78338e707921
+git apply ~/Downloads/observer-test.patch
+npm ci --ignore-scripts --no-audit --no-fund
+./node_modules/.bin/hardhat test --network hardhat test/voting/Voting.test.ts</code></pre>
+<h3 id="result">How can I check the result?</h3>
+<p>The question is “Which evening should we hold the assembly?” The ballot stores Tuesday first and Thursday second. Its test rule allows the synthetic citizenship codes for Ukraine and Georgia. Three eligible submissions choose Tuesday, Thursday and Tuesday. The contract rejects a reused nullifier, an unlisted citizenship and an otherwise eligible submission after closing.</p>
+<p><strong>Observed result: Tuesday 2, Thursday 1.</strong> On local chain 31337, proposal 1, the observer read all three accepted events from the creation block through the closing block (14–21 in the recorded run). The recount matched the contract totals. The test prints a JSON record with the contract address, creation transaction, block range, closing block hash and named totals from your own run. Keep that record alongside the question and eligibility rule. The two tests should finish with <code>2 passing</code>.</p>
+<p>The observer uses a provider without a signing key. This demonstrates how a separate reader can check the arithmetic. It was run by one operator using a mock registry and proof verifier. A human observer, phone-generated proofs, operational costs and access barriers require a field rehearsal. <a href="https://github.com/rarimo/passport-voting-contracts/blob/2f08ab93f7a9c308277e85ea204e78338e707921/test/voting/Voting.test.ts">Upstream fixture</a></p>
+<h2>Reproduce an observer’s count</h2>
+<p>In a single-choice question with Tuesday listed first and Thursday second, the contract encodes Tuesday as 1 and Thursday as 2. Three accepted events carrying 1, 2 and 1 give Tuesday two selections and Thursday one. An observer needs the published option order to attach those names to the numbers. A multi-select question can yield several selections from a single event.</p>
+<p>Here is a read-only example using the Gnosis deployment. From the web repository root, run the following with Node.js and curl. It compares the first question of proposal 73 at blocks 49,684,271 and 49,684,771 against all its accepted vote events between those snapshots. It prints only aggregate changes. An RPC serving historical state and logs is required.</p>
+<pre><code>node --input-type=module &lt;&lt;&#x27;JS&#x27;
+import { execFileSync } from &#x27;node:child_process&#x27;
+import { readFileSync } from &#x27;node:fs&#x27;
+import { Interface, toQuantity } from &#x27;ethers&#x27;
+
+const abi = new Interface(JSON.parse(readFileSync(&#x27;abis/ProposalState.json&#x27;, &#x27;utf8&#x27;)))
+const address = &#x27;0xa85352098017095e3e0B21B3c4864967A9cf44E3&#x27;
+const proposal = 73
+const before = 49684271
+const after = 49684771
+
+function rpc(method, params) {
+  const body = JSON.stringify({ jsonrpc: &#x27;2.0&#x27;, id: 1, method, params })
+  const reply = JSON.parse(execFileSync(&#x27;curl&#x27;, [
+    &#x27;-fsS&#x27;, &#x27;--max-time&#x27;, &#x27;30&#x27;, &#x27;-H&#x27;, &#x27;Content-Type: application/json&#x27;,
+    &#x27;--data-binary&#x27;, &#x27;@-&#x27;, &#x27;https://rpc.gnosischain.com/&#x27;
+  ], { input: body, encoding: &#x27;utf8&#x27; }))
+  if (reply.error) throw Error(reply.error.message)
+  return reply.result
+}
+
+function counts(block) {
+  const data = abi.encodeFunctionData(&#x27;getProposalInfo&#x27;, [proposal])
+  const raw = rpc(&#x27;eth_call&#x27;, [{ to: address, data }, toQuantity(block)])
+  return abi.decodeFunctionResult(&#x27;getProposalInfo&#x27;, raw)[0].votingResults[0]
+}
+
+if (BigInt(rpc(&#x27;eth_chainId&#x27;, [])) !== 100n) throw Error(&#x27;Unexpected chain&#x27;)
+const start = counts(before)
+const end = counts(after)
+const tally = Array(start.length).fill(0n)
+const logs = rpc(&#x27;eth_getLogs&#x27;, [{
+  address, fromBlock: toQuantity(before + 1), toBlock: toQuantity(after),
+  topics: abi.encodeFilterTopics(&#x27;VoteCast&#x27;, [proposal])
+}])
+for (const log of logs) {
+  const choices = abi.parseLog(log).args.vote[0]
+  for (let option = 0; option &lt; tally.length; option++) {
+    tally[option] += (choices &gt;&gt; BigInt(option)) &amp; 1n
+  }
+}
+if (tally.some((n, i) =&gt; n !== end[i] - start[i])) throw Error(&#x27;Tally differs&#x27;)
+console.log(&#x27;Matched option increments:&#x27;, tally.map(String).join(&#x27;, &#x27;))
+JS</code></pre>
+<p>Expected output: <code>Matched option increments: 1, 0, 0, 0, 0, 0, 0, 0</code>. This checks one interval of a public proposal. To recount your whole pilot, start before the first vote, end at a finalized block after closing, and repeat for every question. Split long log queries into contiguous, non-overlapping ranges if your provider limits them. Compare option totals against both the contract and the organizer’s published tally. A mismatch warrants checking the proposal ID, block range, option order and deployed contract version before reporting a result.</p>
+<p><a href="https://github.com/rarimo/passport-voting-contracts/blob/2f08ab93f7a9c308277e85ea204e78338e707921/contracts/state/ProposalsState.sol">Vote event and counting code</a> · <a href="https://docs.rarimo.com/freedom-tool/smart-contracts-reference/">Published deployment addresses</a></p>
 <h2>What the pilot establishes</h2>
 <p>Loading the website verifies the web build. A completed ballot requires the registry, mobile proof flow, storage, relayer and contracts to work together. Record the result of each check for the deployment you intend to operate.</p></article></section></main><footer class="foot"><a href="/learning-hub/">Freedom Tool Learning Hub</a></footer></div><script defer src="/learning-hub/blog.js"></script></body></html>
