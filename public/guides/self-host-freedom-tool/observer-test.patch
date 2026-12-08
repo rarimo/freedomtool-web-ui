@@ -1,0 +1,25 @@
+diff --git a/test/voting/Voting.test.ts b/test/voting/Voting.test.ts
+index 6b2e80c..bd1df54 100644
+--- a/test/voting/Voting.test.ts
++++ b/test/voting/Voting.test.ts
+@@ -148,7 +148,19 @@ describe("Voting", () => {
+ 
+       await voting.execute(ethers.hexlify(ethers.randomBytes(32)), await getCurrentDate(), encodedData, zkProof);
+ 
+-      const proposalInfo = await proposalsState.getProposalInfo(1);
++      const root = ethers.hexlify(ethers.randomBytes(32));
++      await expect(voting.execute(root, await getCurrentDate(), encodedData, zkProof)).to.be.reverted;
++      const excluded = ethers.AbiCoder.defaultAbiCoder().encode(
++        ["uint256", "uint256[]", "tuple(uint256,uint256,uint256)"],
++        [1, [1, 4, 2], [2n, 0x465241, userData.identityCreationTimestamp]],
++      );
++      await expect(voting.execute(root, await getCurrentDate(), excluded, zkProof))
++        .to.be.revertedWith("Voting: citizenship is not whitelisted");
++      const observer = (await ethers.getSigners())[1];
++      const publicState = proposalsState.connect(observer);
++      const accepted = await publicState.queryFilter(publicState.filters.VoteCast(1));
++      expect(accepted).to.have.length(1);
++      const proposalInfo = await publicState.getProposalInfo(1);
+ 
+       expect(proposalInfo.status).to.eq(2);
+       expect(proposalInfo.config.description).to.eq(proposalConfig.description);
