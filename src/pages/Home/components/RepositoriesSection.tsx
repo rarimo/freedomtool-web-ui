@@ -75,6 +75,22 @@ export default function RepositoriesSection() {
       }}
     >
       <Stack maxWidth={HOME_CONTAINER_WIDTH} width={1}>
+        <Stack component='nav' aria-label='Organizer questions' gap={3} mb={12} alignItems='center'>
+          <Typography component='h2' variant='h3'>
+            Run your own ballot
+          </Typography>
+          <Stack direction={{ xs: 'column', md: 'row' }} gap={5} alignItems='center'>
+            <Typography component='a' href='/guides/self-host-freedom-tool/#fit'>
+              Can my group run a ballot?
+            </Typography>
+            <Typography component='a' href='/guides/privacy-and-security/'>
+              Can anyone link my identity to my vote?
+            </Typography>
+            <Typography component='a' href='/guides/self-host-freedom-tool/#result'>
+              How can I check the result?
+            </Typography>
+          </Stack>
+        </Stack>
         <Stack component='section'>
           <Typography
             textAlign='center'
