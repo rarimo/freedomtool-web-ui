@@ -7,7 +7,7 @@
   const guide = '/guides/self-host-freedom-tool/'
   const history = '/learning-hub/incognito-voting/'
   async function readPage(path, signal) {
-    const response = await fetch(path + 'index.md', { credentials: 'omit', signal })
+    const response = await fetch(path, { headers: { Accept: 'text/markdown' }, credentials: 'omit', signal })
     if (!response.ok || !response.headers.get('content-type')?.startsWith('text/markdown'))
       throw Error('Public guide unavailable. Read ' + publicUrl(path))
     return { url: publicUrl(path), markdown: await response.text() }

@@ -37,7 +37,8 @@ test('only the five read-only WebMCP functions are registered when supported', a
       assert.equal(tool.annotations.readOnlyHint, true)
       await tool.execute(tool.name === 'ask_freedom_tool' ? {query:'Public guide?'} : {})
     }
-    assert.deepEqual(requests.map(r => r[0]), ['/ask','/guides/self-host-freedom-tool/index.md','/learning-hub/incognito-voting/index.md'])
+    assert.deepEqual(requests.map(r => r[0]), ['/ask','/guides/self-host-freedom-tool/','/learning-hub/incognito-voting/'])
+    assert.ok(requests.slice(1).every(r => r[1].headers.Accept === 'text/markdown'))
     assert.equal(JSON.parse(requests[0][1].body).meta.remember, false)
     assert.ok(requests.every(r => r[1].credentials === 'omit'))
     await assert.rejects(tools.get('ask_freedom_tool').execute({query:''}))
