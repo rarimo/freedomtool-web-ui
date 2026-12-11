@@ -2,10 +2,9 @@ import { Box, Stack, Typography, useMediaQuery, useTheme } from '@mui/material'
 import { motion, useInView } from 'framer-motion'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 
 import { RoundedBackground } from '@/common'
-import { Icons, RoutePaths } from '@/enums'
+import { Icons } from '@/enums'
 import { Transitions } from '@/theme/constants'
 import { UiIcon } from '@/ui'
 
@@ -52,7 +51,7 @@ export default function RepositoriesSection() {
     {
       title: 'Whitepaper',
       description: 'The architecture and cryptography behind Freedom Tool',
-      href: RoutePaths.Whitepaper,
+      href: '/whitepaper/',
       internal: true,
     },
   ]
@@ -140,7 +139,7 @@ function RepositoryItem({ link, index, total }: RepositoryItemProps) {
     >
       <Stack
         {...(link.internal
-          ? { component: Link, to: link.href }
+          ? { component: 'a', href: link.href }
           : { component: 'a', href: link.href, target: '_blank', rel: 'noopener' })}
         justifyContent='flex-end'
         spacing={2}

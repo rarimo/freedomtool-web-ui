@@ -8,8 +8,19 @@
   "isPartOf": {
     "@type": "Blog",
     "url": "https://freedomtool.org/learning-hub/"
-  }
-}</script></head><body><div class="wrap"><header class="mast"><a class="brand" href="/"><img src="/branding/freedom-tool.svg" alt="Freedom Tool"></a><nav aria-label="Main navigation"><a href="/learning-hub/">Learning Hub</a></nav></header><main><section class="article-page" id="self-host-freedom-tool"><a class="back" href="/learning-hub/">← All articles</a><article class="story"><div class="editorial-cover paper" aria-hidden="true"><img src="/images/how-it-works/polls-light.png" alt=""><small>Freedom Tool</small><strong>Running a pilot ballot</strong></div><div class="meta">Infrastructure</div><h1>How to self-host Freedom Tool and verify a pilot ballot</h1><p class="credit">Freedom Tool editorial draft · 7 December 2026</p><p class="lead">The first milestone in a self-hosted deployment is easy to recognize: the organizer page loads on your machine. The second takes an independent observer. Can that person follow a ballot from its published rules to the same tally your interface displays?</p><h2 id="fit">Can my group use this?</h2>
+  },
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-11",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://freedomtool.org/#org",
+    "name": "Freedom Tool"
+  },
+  "publisher": {
+    "@id": "https://freedomtool.org/#org"
+  },
+  "image": "https://freedomtool.org/branding/og-image.png"
+}</script><meta property="og:image" content="https://freedomtool.org/branding/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://freedomtool.org/branding/og-image.png"></head><body><div class="wrap"><header class="mast"><a class="brand" href="/"><img src="/branding/freedom-tool.svg" alt="Freedom Tool"></a><nav aria-label="Main navigation"><a href="/learning-hub/">Learning Hub</a></nav></header><main><section class="article-page" id="self-host-freedom-tool"><a class="back" href="/learning-hub/">← All articles</a><article class="story"><div class="editorial-cover paper" aria-hidden="true"><img src="/images/how-it-works/polls-light.png" alt=""><small>Freedom Tool</small><strong>Running a pilot ballot</strong></div><div class="meta">Infrastructure</div><h1>How to self-host Freedom Tool and verify a pilot ballot</h1><p class="credit">Freedom Tool editorial draft · 7 December 2026</p><p class="lead">The first milestone in a self-hosted deployment is easy to recognize: the organizer page loads on your machine. The second takes an independent observer. Can that person follow a ballot from its published rules to the same tally your interface displays?</p><h2 id="fit">Can my group use this?</h2>
 <p>For a rehearsal, one organizer with Git, Node.js, npm and a laptop can create a ballot, close it and check every accepted vote. The local example uses synthetic credentials and spends no real funds. <a href="#diy">Start with the DIY ballot</a> if you want to see how the count works before setting up the web interface.</p>
 <p>For a ballot with people, the group needs a supported NFC phone and document for each participating voter, a compatible mobile client, an organizer wallet, and working storage, registry and relayer services. No phone or physical document was tested in this rehearsal. Record which phone, app release and document type worked for your group, who could not participate, elapsed setup time and actual fees before opening participation more widely.</p>
 <h2>Build the reference interface</h2>
@@ -20,7 +31,7 @@ cp .env-staging .env
 node .yarn/releases/yarn-4.7.0.cjs install --immutable --mode=skip-build
 node .yarn/releases/yarn-4.7.0.cjs type-check
 node .yarn/releases/yarn-4.7.0.cjs build
-node .yarn/releases/yarn-4.7.0.cjs preview --host 127.0.0.1</code></pre><p>With Node.js 22.14.0, the clean install, type check and build completed on December 8, 2026. Open the local URL printed by Vite and append <code>/#/polls/new</code>. The organizer route should display “Connect your wallet.” You can reach this checkpoint without signing anything. A successful web build produces <code>dist/</code>. The preview serves those files from your machine. The installation command skips package lifecycle scripts, including the release-tool download. This walkthrough covers the web interface.</p>
+node .yarn/releases/yarn-4.7.0.cjs preview --host 127.0.0.1</code></pre><p>With Node.js 22.14.0, the clean install, type check and build completed on December 8, 2026. Open the local URL printed by Vite, visit <code>/create/</code>, and follow “Open the poll creation app.” The organizer route should display “Connect your wallet.” You can reach this checkpoint without signing anything. A successful web build produces <code>dist/</code>. The preview serves those files from your machine. The installation command skips package lifecycle scripts, including the release-tool download. This walkthrough covers the web interface.</p>
 <h2>Connect a pilot environment</h2>
 <p>The example environment refers to shared services. For an independent deployment, configure the API and IPFS endpoints, document-specific voting contracts, proposal state contract, and mobile app link for the same pilot network. Set the public web origin before rebuilding. Values prefixed with VITE_ are public browser configuration. Keep signing keys outside the frontend.</p><p>Match the contract addresses and network to the mobile client and identity registry. Record the client version, deployed contract addresses, supported documents and relayer endpoint. <a href="https://docs.rarimo.com/freedom-tool/smart-contracts-reference/">Voting contract reference</a></p>
 <h2>What you operate</h2>

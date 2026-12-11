@@ -1,28 +1,83 @@
 <!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>
-  <title>Freedom Tool | Privacy-Preserving Digital Voting</title>
+  <title>Freedom Tool | Anonymous, Verifiable Voting with Zero-Knowledge Passport Proofs</title>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=no">
 
   <meta content="IE=edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls.">
+  <meta name="description" content="Open-source anonymous voting for citizen-run polls. Voters prove eligibility with a passport using zero-knowledge proofs; results are publicly verifiable.">
   <meta name="keywords" content="privacy-preserving digital voting, civic polls">
   <link rel="canonical" href="<%- canonicalHost %>/">
   <link rel="alternate" type="text/markdown" href="/index.md">
   <link rel="api-catalog" href="/.well-known/api-catalog">
   <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
+      "@type": "Organization",
+      "@id": "https://freedomtool.org/#org",
       "name": "Freedom Tool",
-      "url": "<%- canonicalHost %>/",
-      "description": "Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls.",
+      "url": "https://freedomtool.org/",
+      "logo": "https://freedomtool.org/branding/apple-touch-icon.png",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "Rarimo",
+        "url": "https://rarimo.com/"
+      },
+      "sameAs": [
+        "https://github.com/rarimo",
+        "https://github.com/rarimo/freedomtool-web-ui",
+        "https://docs.rarimo.com/freedom-tool/",
+        "https://ethereum.org/apps/freedom-tool/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://freedomtool.org/#website",
+      "url": "https://freedomtool.org/",
+      "name": "Freedom Tool",
+      "publisher": {
+        "@id": "https://freedomtool.org/#org"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://freedomtool.org/#app",
+      "name": "Freedom Tool",
+      "url": "https://freedomtool.org/",
+      "description": "Open-source anonymous voting for citizen-run polls. Voters prove eligibility with a passport using zero-knowledge proofs; results are publicly verifiable.",
       "applicationCategory": "Civic technology",
-      "keywords": ["privacy-preserving digital voting", "civic polls"],
-      "sameAs": ["https://github.com/rarimo/freedomtool-web-ui"]
+      "operatingSystem": "Android, iOS, Web",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Prove eligibility with a supported passport using zero-knowledge proofs",
+        "Use per-poll nullifiers to reject repeat votes without a central voter database",
+        "Independently verify the published tally against on-chain records",
+        "Self-host the open-source voting interface"
+      ],
+      "publisher": {
+        "@id": "https://freedomtool.org/#org"
+      },
+      "isBasedOn": "https://github.com/rarimo/passport-voting-contracts",
+      "sameAs": [
+        "https://github.com/rarimo",
+        "https://github.com/rarimo/freedomtool-web-ui",
+        "https://docs.rarimo.com/freedom-tool/",
+        "https://ethereum.org/apps/freedom-tool/"
+      ],
+      "license": "https://github.com/rarimo/freedomtool-web-ui/blob/main/LICENSE"
     }
+  ]
+}
   </script>
   <meta name="msapplication-TileColor" content="#366e24">
 
@@ -30,17 +85,17 @@
   <link rel="icon" href="/branding/favicon.svg" type="image/png">
   <link rel="mask-icon" color="#366e24" href="./branding/safari-pinned-tab.svg">
 
-  <meta property="og:title" content="Freedom Tool" data-rh="true">
-  <meta property="og:description" content="Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls." data-rh="true">
+  <meta property="og:title" content="Freedom Tool | Anonymous, Verifiable Voting with Zero-Knowledge Passport Proofs" data-rh="true">
+  <meta property="og:description" content="Open-source anonymous voting for citizen-run polls. Voters prove eligibility with a passport using zero-knowledge proofs; results are publicly verifiable." data-rh="true">
   <meta property="og:url" content="<%- canonicalHost %>/" data-rh="true">
-  <meta property="og:image" content="<%- host %>/branding/og-image.png" data-rh="true">
+  <meta property="og:image" content="https://freedomtool.org/branding/og-image.png" data-rh="true">
   <meta property="og:locale" content="en_GB">
   <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Freedom Tool" data-rh="true">
-  <meta name="twitter:description" content="Open-source infrastructure for privacy-preserving, verifiable digital voting and civic polls." data-rh="true">
-  <meta name="twitter:image" content="<%- host %>/branding/og-image.png" data-rh="true">
+  <meta name="twitter:title" content="Freedom Tool | Anonymous, Verifiable Voting with Zero-Knowledge Passport Proofs" data-rh="true">
+  <meta name="twitter:description" content="Open-source anonymous voting for citizen-run polls. Voters prove eligibility with a passport using zero-knowledge proofs; results are publicly verifiable." data-rh="true">
+  <meta name="twitter:image" content="https://freedomtool.org/branding/og-image.png" data-rh="true">
 
   <link as="font" crossorigin="anonymous" href="/branding/fonts/Roboto/Roboto-Regular.woff2" rel="preload" type="font/woff2">
   <link as="font" crossorigin="anonymous" href="/branding/fonts/Roboto/Roboto-Medium.woff2" rel="preload" type="font/woff2">
@@ -74,8 +129,8 @@
       <p>Freedom Tool is an open-source framework for privacy-preserving, verifiable digital voting. Independent teams use it for civic consultations, community polls, and protest ballots.</p>
       <p>Organizers define the questions, eligibility rules, and voting period. In supported deployments, voters use a compatible passport or national ID to prove eligibility without publishing their identity.</p>
       <ul>
-        <li><a href="/#/polls/new">Create a poll</a> (requires JavaScript)</li>
-        <li><a href="/#/whitepaper">Read the Freedom Tool whitepaper</a></li>
+        <li><a href="/create/">Create a poll</a></li>
+        <li><a href="/whitepaper/">Read the Freedom Tool whitepaper</a></li>
         <li><a href="/learning-hub/">Learning Hub</a></li>
         <li><a href="/developers/">Freedom Tool developer portal</a></li>
         <li><a href="/developers/api/">Freedom Tool API documentation</a></li>

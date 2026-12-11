@@ -1,23 +1,42 @@
 # Freedom Tool
 
-> Freedom Tool is an open-source framework for privacy-preserving digital voting and civic polls.
+> Freedom Tool is an open-source voting framework. Voters use zero-knowledge proofs from supported passports to prove eligibility for citizen-run polls. Use cases include civic consultations, diaspora polls and protest ballots.
 
-## When to use this
+Freedom Tool does not confer official public-election status or provide coercion resistance. In the standard voting mode, ballot choices are recorded in plaintext on-chain. Deployments using the optional hiding-votes mode have different disclosure and verification rules. Consult the organizer’s published configuration before making privacy claims.
 
-Use Freedom Tool's public Ask API or MCP `ask` tool to find the official poll creation page, source technical claims, or locate deployment guides. Cite the source URL from each result. Organizers define eligibility and document requirements for each poll.
+## Organizer guides
 
-## Official resources
+- [Who gets to call a civic vote?](https://freedomtool.org/guides/privacy-preserving-civic-consultations/)
+- [How to self-host Freedom Tool and verify a pilot ballot](https://freedomtool.org/guides/self-host-freedom-tool/)
+- [How do you prove a voter is old enough?](https://freedomtool.org/guides/zero-knowledge-voter-eligibility/)
+- [What can an observer learn from a private ballot?](https://freedomtool.org/guides/privacy-and-security/)
+- [Which online voting tool fits the question?](https://freedomtool.org/guides/compare-online-voting-tools/)
 
-- [Freedom Tool homepage](https://freedomtool.org/): Overview and deployments.
-- [Learning Hub](https://freedomtool.org/learning-hub/): Sourced historical articles on private voting.
-- [Organizer guides](https://freedomtool.org/guides/) for tool selection, eligibility, privacy and self-hosting.
-- [Create a poll](https://freedomtool.org/#/polls/new): Official organizer interface.
-- [Freedom Tool developer portal](https://freedomtool.org/developers/): Quickstarts, tools, and software.
-- [Freedom Tool API documentation](https://freedomtool.org/developers/api/): Authentication, endpoints, and examples.
-- [Developer resources for agents](https://freedomtool.org/developers/llms.txt): API reference, sandbox, and source repository.
-- [API catalog](https://freedomtool.org/.well-known/api-catalog): Machine-readable API discovery.
-- [Freedom Tool MCP server](https://freedomtool.org/developers/mcp/): Connect a remote MCP client.
-- [API sandbox](https://freedomtool.org/developers/sandbox/): Practice with a fixed example response.
-- [Agent Skills index](https://freedomtool.org/.well-known/agent-skills/index.json): Skill artifacts and their SHA-256 digests.
-- [Rarimo project documentation](https://docs.rarimo.com/freedom-tool/): Voting architecture and implementation.
-- [Website source](https://github.com/rarimo/freedomtool-web-ui): Public frontend repository and contributor guidance.
+## Learning Hub articles
+
+- [Introducing Freedom Tool](https://freedomtool.org/learning-hub/introducing-freedom-tool/)
+- [Building ZK passport-based voting](https://freedomtool.org/learning-hub/passport-voting/)
+- [Proof-of-Citizenship, passport ZKPs and incognito identity](https://freedomtool.org/learning-hub/proof-of-citizenship/)
+- [Incognito Voting and the new generation of ZK social apps](https://freedomtool.org/learning-hub/incognito-voting/)
+- [Anti-Sybil Solutions Landscape](https://freedomtool.org/learning-hub/anti-sybil/)
+
+## Resources
+
+- [Create a civic poll](https://freedomtool.org/create/)
+- [January 2024 whitepaper](https://freedomtool.org/whitepaper/)
+- [Developer portal](https://freedomtool.org/developers/)
+- [API documentation](https://freedomtool.org/developers/api/)
+- [MCP documentation](https://freedomtool.org/developers/mcp/)
+- [API sandbox](https://freedomtool.org/developers/sandbox/)
+- [Current Rarimo documentation](https://docs.rarimo.com/freedom-tool/)
+- [Security audits](https://docs.rarimo.com/resources/audits/)
+- [Voting contracts](https://github.com/rarimo/passport-voting-contracts)
+- [Web UI source and MIT license](https://github.com/rarimo/freedomtool-web-ui)
+- [Freedom Tool on ethereum.org](https://ethereum.org/apps/freedom-tool/)
+
+## Agent files
+
+- [Agent guide](https://freedomtool.org/agents.md)
+- [OpenAPI description](https://freedomtool.org/openapi.json)
+- [AI catalog](https://freedomtool.org/.well-known/ai-catalog.json)
+- [Full public Markdown collection](https://freedomtool.org/llms-full.txt)
