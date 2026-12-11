@@ -34,5 +34,6 @@ assert.equal(card.status, 200)
 assert.match(card.type, /json/)
 assert.equal(JSON.parse(card.body).remotes[0].url, 'https://freedomtool.org/mcp')
 assert.ok(JSON.parse((await get('/.well-known/api-catalog', 'text/markdown')).body).linkset.length)
-assert.match((await get('/')).body, /src="\/webmcp\.js"/)
+const scripts = [...(await get('/')).body.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)]
+assert.ok(scripts.some(([, src]) => new URL(src, base + '/').href === base + '/webmcp.js'))
 console.log('Passed HTTP checks for ' + pages.length + ' public pages and discovery resources.')
