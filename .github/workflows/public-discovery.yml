@@ -19,12 +19,9 @@ jobs:
         with:
           node-version: 20
       - run: node --test tests/agent-readiness.test.mjs
-      # The static pages and agent resources can be tested without the voting bundle.
       - run: |
           node .yarn/releases/yarn-4.7.0.cjs install --immutable
-          cp -R public dist
-          cp index.html dist/index.html
-          node scripts/build-public-pages.mjs
+          node .yarn/releases/yarn-4.7.0.cjs build
           docker run -d --name origin -p 127.0.0.1:8080:80 \
             -v "$PWD/dist:/usr/share/nginx/html:ro" -v "$PWD/nginx.conf:/etc/nginx/nginx.conf:ro" \
             -v "$PWD/nginx/accept.js:/etc/nginx/accept.js:ro" nginx:1.20.2-alpine
