@@ -25,8 +25,10 @@ jobs:
           node tests/public-visibility.mjs
           docker run -d --name origin -p 127.0.0.1:8080:80 \
             -v "$PWD/dist:/usr/share/nginx/html:ro" -v "$PWD/nginx.conf:/etc/nginx/nginx.conf:ro" \
-            -v "$PWD/nginx/accept.js:/etc/nginx/accept.js:ro" nginx:1.20.2-alpine
+            -v "$PWD/nginx/accept.js:/etc/nginx/accept.js:ro" \
+            -v "$PWD/nginx/organizer.js:/etc/nginx/organizer.js:ro" nginx:1.20.2-alpine
           curl --retry 12 --retry-delay 1 --retry-all-errors -fsS http://127.0.0.1:8080/ -o /dev/null
           node tests/public-http.mjs
+          node tests/organizer-http.mjs
       - if: failure()
         run: docker logs origin || true

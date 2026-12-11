@@ -1,0 +1,28 @@
+{
+  "name": "Freedom Tool organizer guide finder",
+  "description": "Find published organizer guides by asking a question in English. This public, read-only service replies immediately with guide links and a short description of each match.",
+  "version": "1.0.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://freedomtool.org/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {"streaming": false, "pushNotifications": false},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "find-organizer-guide",
+      "name": "Find an organizer guide",
+      "description": "Match a question to published guidance on self-hosting and result verification, ballot privacy, voter eligibility, civic consultations or choosing a voting tool.",
+      "tags": ["organizer guides", "civic polls", "guide discovery"],
+      "examples": [
+        "How can an observer check a pilot ballot’s result?",
+        "Can someone link a vote to a passport?",
+        "Which online voting tool fits a membership poll?"
+      ]
+    }
+  ]
+}
