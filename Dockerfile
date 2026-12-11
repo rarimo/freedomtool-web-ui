@@ -26,5 +26,6 @@ ARG VITE_REOWN_ID
 RUN yarn build
 
 FROM nginx:1.20.2-alpine
+COPY nginx/accept.js /etc/nginx/accept.js
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=builder /build/dist /usr/share/nginx/html
