@@ -1521,6 +1521,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mixmark-io/domino@npm:2.3.0, @mixmark-io/domino@npm:^2.2.0":
+  version: 2.3.0
+  resolution: "@mixmark-io/domino@npm:2.3.0"
+  checksum: 10c0/e9632b88474cc431455a8b52007a06319fb2691b57e759b73f2116dbec08148c75612636706c80cd6b64e807b1df5b6bee20916c3be09bbfce701f3c226c109b
+  languageName: node
+  linkType: hard
+
 "@motionone/animation@npm:^10.15.1, @motionone/animation@npm:^10.18.0":
   version: 10.18.0
   resolution: "@motionone/animation@npm:10.18.0"
@@ -7029,6 +7036,7 @@ __metadata:
     "@esbuild-plugins/node-globals-polyfill": "npm:^0.2.3"
     "@esbuild-plugins/node-modules-polyfill": "npm:^0.2.2"
     "@hookform/resolvers": "npm:^3.3.2"
+    "@mixmark-io/domino": "npm:2.3.0"
     "@mui/base": "npm:5.0.0-beta.59"
     "@mui/icons-material": "npm:^5.14.19"
     "@mui/material": "npm:^5.15.14"
@@ -7096,6 +7104,8 @@ __metadata:
     react-swipeable: "npm:^7.0.1"
     rollup-plugin-visualizer: "npm:^5.9.2"
     three: "npm:^0.175.0"
+    turndown: "npm:^7.2.5"
+    turndown-plugin-gfm: "npm:^1.0.2"
     typechain: "npm:^8.3.2"
     typescript: "npm:^5.4.2"
     uuid: "npm:^9.0.1"
@@ -12260,6 +12270,22 @@ __metadata:
   version: 0.0.1
   resolution: "tty-browserify@npm:0.0.1"
   checksum: 10c0/5e34883388eb5f556234dae75b08e069b9e62de12bd6d87687f7817f5569430a6dfef550b51dbc961715ae0cd0eb5a059e6e3fc34dc127ea164aa0f9b5bb033d
+  languageName: node
+  linkType: hard
+
+"turndown-plugin-gfm@npm:^1.0.2":
+  version: 1.0.2
+  resolution: "turndown-plugin-gfm@npm:1.0.2"
+  checksum: 10c0/eb9bc20dbb08d5335231f9617d7440f14b35781f14a3a393d8f13fc8205afeb11a0a632d52da4548ab0fa353f315ca265462b24d368faf23258dccbe439182b9
+  languageName: node
+  linkType: hard
+
+"turndown@npm:^7.2.5":
+  version: 7.2.5
+  resolution: "turndown@npm:7.2.5"
+  dependencies:
+    "@mixmark-io/domino": "npm:^2.2.0"
+  checksum: 10c0/4daceb07c10f9695eb1625b466a82395318e27f99ef4aa9424c9cbf0b7ade4102d00702dacf7a0eb6579a44bb745b063a89f3106b0954ad849bfb27a6e6ddfcb
   languageName: node
   linkType: hard
 

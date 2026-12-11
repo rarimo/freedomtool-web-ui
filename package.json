@@ -12,7 +12,7 @@
   },
   "scripts": {
     "start": "vite",
-    "build": "vite build && node scripts/build-agent-skills.mjs",
+    "build": "vite build && node scripts/build-agent-skills.mjs && node scripts/build-public-pages.mjs",
     "analyze": "vite build --mode analyze",
     "preview": "vite preview",
     "lint": "eslint \"{src,config}/**/*.{js,ts,jsx,tsx}\" --cache --fix --max-warnings=0",
@@ -79,6 +79,7 @@
   "devDependencies": {
     "@esbuild-plugins/node-globals-polyfill": "^0.2.3",
     "@esbuild-plugins/node-modules-polyfill": "^0.2.2",
+    "@mixmark-io/domino": "2.3.0",
     "@napalmpapalam/rlx": "^0.4.1",
     "@typechain/ethers-v6": "^0.5.1",
     "@types/file-saver": "^2",
@@ -108,6 +109,8 @@
     "postcss": "^8.4.24",
     "prettier": "^3.2.5",
     "rollup-plugin-visualizer": "^5.9.2",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
     "typechain": "^8.3.2",
     "typescript": "^5.4.2",
     "vite": "^4.4.12",

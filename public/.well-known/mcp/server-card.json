@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "org.freedomtool/mcp",
+  "title": "freedomtool.org",
+  "description": "Search freedomtool.org's published pages and use the actions it offers agents.",
+  "version": "1.0.0",
+  "websiteUrl": "https://freedomtool.org",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://freedomtool.org/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://freedomtool.org/branding/apple-touch-icon.png"
+    }
+  ]
+}
