@@ -1,10 +1,8 @@
 import { Button, Stack, Typography, useTheme } from '@mui/material'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router-dom'
 
 import { RoundedBackground } from '@/common'
-import { RoutePaths } from '@/enums'
 import { getCreatePollLinkProps } from '@/helpers'
 
 import { HOME_CONTAINER_WIDTH, HOME_DESKTOP_HEADER_HEIGHT } from '../constants'
@@ -58,8 +56,8 @@ export default function HeroSection() {
               {t('home.hero.cta-btn')}
             </Button>
             <Button
-              component={Link}
-              to={RoutePaths.Whitepaper}
+              component='a'
+              href='/whitepaper/'
               variant='outlined'
               sx={{ height: { md: 64 } }}
             >

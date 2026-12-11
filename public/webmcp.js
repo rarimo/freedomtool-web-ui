@@ -36,7 +36,7 @@
     { type: 'object', properties: { query: { type: 'string', minLength: 1, maxLength: 2000 } }, required: ['query'], additionalProperties: false },
     ({query}, options) => ask(query, options?.signal))
   register('get_poll_creation_link', 'Return the official organizer link without opening or creating a poll.', empty,
-    async () => ({ url: publicUrl('/#/polls/new') }))
+    async () => ({ url: publicUrl('/create/') }))
   register('get_deployment_guide', 'Read the public self-hosting and pilot verification guide.', empty,
     (_, options) => readPage(guide, options?.signal))
   register('get_protocol_documentation', 'Find the official Freedom Tool technical documentation and public API specification.', empty,
