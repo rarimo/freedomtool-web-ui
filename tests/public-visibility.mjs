@@ -26,7 +26,9 @@ const pages = new Map(Array.from(xml.matchAll(/<url>\s*<loc>(.*?)<\/loc>\s*<last
 assert.equal(pages.size, (xml.match(/<url>/g) || []).length)
 for (const p of ['/', '/whitepaper/', '/create/']) assert.ok(pages.has(p))
 const articles = [...pages.keys()].filter(p => /^\/(guides|learning-hub)\/[^/]+\/$/.test(p))
-assert.equal(articles.length, 10)
+assert.ok(articles.includes('/learning-hub/state-of-private-voting-2026/'))
+const background = ['/research/', '/about/', '/press/']
+for (const path of background) assert.ok(pages.has(path), path)
 let blocks = 0
 for (const path of pages.keys()) {
   const html = String(await get(path)), doc = domino.createDocument(html)
@@ -72,12 +74,12 @@ for (const path of pages.keys()) {
 const index = String(await get('/llms.txt','text/plain'))
 const agents = String(await get('/agents.md','text/markdown'))
 assert.doesNotMatch(index + agents, /\/ask\b|\/#\/|\/faq\b/i)
-for (const path of [...articles,'/whitepaper/','/create/','/developers/','/developers/api/','/developers/mcp/','/developers/sandbox/','/agents.md','/openapi.json','/.well-known/ai-catalog.json','/llms-full.txt']) {
+for (const path of [...articles,...background,'/whitepaper/','/create/','/developers/','/developers/api/','/developers/mcp/','/developers/sandbox/','/agents.md','/openapi.json','/.well-known/ai-catalog.json','/llms-full.txt']) {
   assert.ok(index.includes('('+origin+path+')'), path)
 }
 const full = String(await get('/llms-full.txt','text/plain'))
 const sources = [...full.matchAll(/^Source: (https:\/\/freedomtool\.org\/\S*)\nUpdated: (\d{4}-\d{2}-\d{2})$/gm)]
-assert.deepEqual(sources.map(m=>new URL(m[1]).pathname).sort(), ['/',...articles,'/developers/'].sort())
+assert.deepEqual(sources.map(m=>new URL(m[1]).pathname).sort(), ['/',...articles,...background,'/developers/'].sort())
 const expectedSections = []
 for (const [, url, date] of sources) {
   const path = new URL(url).pathname
