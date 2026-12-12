@@ -296,7 +296,7 @@
   },
   "home": {
     "developer-links": {
-      "nav-label": "Developer resources",
+      "nav-label": "Project and developer resources",
       "portal": "Developer portal",
       "api": "API documentation",
       "mcp": "MCP server",
@@ -327,6 +327,16 @@
       "guide-3-footer": "Every ballot is recorded on a public blockchain: tamper-proof and auditable by anyone. No one, including the organizers, can link a vote to a voter.",
       "create-a-poll-btn": "Create a poll",
       "see-demo-btn": "View the demo"
+    },
+    "recognition": {
+      "source": "State of Private Voting 2026",
+      "title": "Freedom Tool is #1 on PSE and Shutter’s list of best protocols for real-world elections",
+      "description": "Privacy Stewards of Ethereum (PSE) and Shutter reviewed 12 protocols. They chose three for this category, listing Freedom Tool, DAVINCI and SIV in that order. They cite our civic ballots and mobile app.",
+      "report": "Read the report (PDF)",
+      "article": "Why Freedom Tool was selected",
+      "about": "About",
+      "research": "Research & recognition",
+      "press": "Press kit"
     },
     "case-studies": {
       "case-1-title": "Georgia",
