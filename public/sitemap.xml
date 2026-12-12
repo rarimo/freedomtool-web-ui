@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://freedomtool.org/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://freedomtool.org/developers/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://freedomtool.org/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://freedomtool.org/developers/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://freedomtool.org/developers/api/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://freedomtool.org/developers/mcp/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://freedomtool.org/developers/sandbox/</loc><lastmod>2026-12-11</lastmod></url>
@@ -11,7 +11,7 @@
   <url><loc>https://freedomtool.org/guides/zero-knowledge-voter-eligibility/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://freedomtool.org/guides/privacy-and-security/</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://freedomtool.org/guides/compare-online-voting-tools/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://freedomtool.org/learning-hub/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://freedomtool.org/learning-hub/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://freedomtool.org/learning-hub/introducing-freedom-tool/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://freedomtool.org/learning-hub/passport-voting/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://freedomtool.org/learning-hub/proof-of-citizenship/</loc><lastmod>2026-12-07</lastmod></url>
@@ -19,4 +19,8 @@
   <url><loc>https://freedomtool.org/learning-hub/anti-sybil/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://freedomtool.org/whitepaper/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://freedomtool.org/create/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://freedomtool.org/about/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://freedomtool.org/research/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://freedomtool.org/press/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://freedomtool.org/learning-hub/state-of-private-voting-2026/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>

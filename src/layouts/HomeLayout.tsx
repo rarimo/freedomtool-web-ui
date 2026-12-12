@@ -83,6 +83,9 @@ function HomeFooter() {
   const { palette } = useTheme()
   const { t } = useTranslation()
   const developerLinks = [
+    { href: '/about/', label: t('home.recognition.about') },
+    { href: '/research/', label: t('home.recognition.research') },
+    { href: '/press/', label: t('home.recognition.press') },
     { href: '/developers/', label: t('home.developer-links.portal') },
     { href: '/developers/api/', label: t('home.developer-links.api') },
     { href: '/developers/mcp/', label: t('home.developer-links.mcp') },
