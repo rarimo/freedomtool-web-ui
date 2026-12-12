@@ -51,7 +51,7 @@ for (const { canonical, updated } of entries) {
   }
   const markdown = toMarkdown.turndown(main.innerHTML) + '\n'
   await writeFile(join(folder, 'index.md'), markdown)
-  if (page.pathname === '/developers/' || /^\/(guides|learning-hub)\/[^/]+\/$/.test(page.pathname)) {
+  if (['/developers/', '/about/', '/research/', '/press/'].includes(page.pathname) || /^\/(guides|learning-hub)\/[^/]+\/$/.test(page.pathname)) {
     collection.push({ canonical, updated, markdown })
   }
 }
