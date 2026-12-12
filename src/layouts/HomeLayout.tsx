@@ -1,4 +1,5 @@
-import { Box, Button, Link, Stack, Typography, useTheme } from '@mui/material'
+import GitHubIcon from '@mui/icons-material/GitHub'
+import { Box, Button, Link, Stack, useTheme } from '@mui/material'
 import zIndex from '@mui/material/styles/zIndex'
 import { PropsWithChildren } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -80,97 +81,81 @@ function HomeHeader() {
 }
 
 function HomeFooter() {
-  const { palette } = useTheme()
   const { t } = useTranslation()
-  const developerLinks = [
-    { href: '/about/', label: t('home.recognition.about') },
-    { href: '/research/', label: t('home.recognition.research') },
-    { href: '/press/', label: t('home.recognition.press') },
-    { href: '/developers/', label: t('home.developer-links.portal') },
-    { href: '/developers/api/', label: t('home.developer-links.api') },
-    { href: '/developers/mcp/', label: t('home.developer-links.mcp') },
-    { href: '/developers/sandbox/', label: t('home.developer-links.sandbox') },
-    { href: 'https://github.com/rarimo', label: t('home.developer-links.github') },
-  ]
 
   return (
-    <Box component='footer' px={{ xs: 4, md: 6 }} py={{ xs: 8, md: 12 }} width={1}>
-      <Box
+    <Box
+      component='footer'
+      px={{ xs: 4, md: 6 }}
+      py={{ xs: 6, md: 9 }}
+      width={1}
+      sx={{ borderTop: 1, borderColor: 'divider', bgcolor: 'background.default' }}
+    >
+      <Stack
         mx='auto'
         maxWidth={HOME_CONTAINER_WIDTH}
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: '1fr minmax(0, 1.6fr) auto' },
-          columnGap: { md: 8 },
-          rowGap: 6,
-        }}
+        direction={{ xs: 'column', sm: 'row' }}
+        alignItems={{ xs: 'flex-start', sm: 'center' }}
+        justifyContent='space-between'
+        gap={4}
       >
-        <Stack spacing={0.5} alignItems='flex-start'>
+        <Stack spacing={1.5} alignItems='flex-start'>
           <AppLogo />
-          <Typography
+          <Link
             variant='body5'
-            component='a'
             href={RARIMO_LINK}
             target='_blank'
             rel='noopener'
-            color={palette.text.secondary}
+            color='text.secondary'
+            underline='hover'
           >
             {t('home.powered-by')}
-          </Typography>
+          </Link>
         </Stack>
 
-        <Box component='nav' aria-labelledby='footer-developers'>
-          <Typography component='h2' id='footer-developers' variant='subtitle6'>
-            {t('home.developer-links.nav-label')}
-          </Typography>
-          <Box
-            component='ul'
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: {
-                xs: 'repeat(auto-fit, minmax(124px, 1fr))',
-                sm: 'repeat(3, 1fr)',
-                md: 'repeat(2, 1fr)',
-              },
-              columnGap: 3,
-              listStyle: 'none',
-              m: 0,
-              p: 0,
-            }}
+        <Stack
+          component='nav'
+          aria-label={t('home.developer-links.nav-label')}
+          direction='row'
+          alignItems='center'
+          justifyContent='space-between'
+          width={{ xs: 1, sm: 'auto' }}
+          sx={{
+            flexWrap: 'wrap',
+            columnGap: { xs: 1, sm: 4, md: 16 },
+            '& a': {
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              minHeight: 44,
+              fontSize: { xs: 14, md: 16 },
+              textUnderlineOffset: '4px',
+              '&:focus-visible': { outline: '2px solid currentColor', outlineOffset: 2 },
+            },
+          }}
+        >
+          <Link
+            href='/developers/'
+            color='text.primary'
+            underline='hover'
+            sx={{ fontWeight: 700, gap: 1.5 }}
           >
-            {developerLinks.map(({ href, label }) => (
-              <Box component='li' key={href}>
-                <Link
-                  href={href}
-                  variant='body5'
-                  color='text.secondary'
-                  underline='hover'
-                  sx={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    minHeight: 44,
-                    '&:hover': { color: 'text.primary' },
-                  }}
-                >
-                  {label}
-                </Link>
-              </Box>
-            ))}
-          </Box>
-        </Box>
-
-        <Stack alignItems='flex-start'>
-          <Typography variant='subtitle6'>{t('home.footer.reach-out-lbl')}</Typography>
-          <Typography
-            component='a'
-            variant='body5'
-            color={palette.text.primary}
-            href={`mailto:${FREEDOM_TOOL_EMAIL}`}
+            {t('home.developer-links.portal')} <span aria-hidden='true'>↗</span>
+          </Link>
+          <Link
+            href='https://github.com/rarimo'
+            aria-label={t('home.developer-links.github')}
+            color='text.primary'
+            underline='none'
+            sx={{ minWidth: 44, '&:hover': { opacity: 0.7 } }}
           >
+            <GitHubIcon />
+          </Link>
+          <Link href={`mailto:${FREEDOM_TOOL_EMAIL}`} color='text.primary' underline='hover'>
             {FREEDOM_TOOL_EMAIL}
-          </Typography>
+          </Link>
         </Stack>
-      </Box>
+      </Stack>
     </Box>
   )
 }
