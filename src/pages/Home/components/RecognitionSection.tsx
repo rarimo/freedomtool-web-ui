@@ -10,27 +10,16 @@ function Laurel() {
   return (
     <Box
       component='svg'
-      viewBox='0 0 240 216'
+      viewBox='26 36 188 158'
       aria-hidden='true'
-      sx={{ width: { xs: 152, sm: 200, md: 248 }, flexShrink: 0, fill: '#f5d88c' }}
+      sx={{ width: { xs: 46, sm: 62, lg: 72 }, fill: 'currentColor' }}
     >
-      <circle cx='120' cy='108' r='103' fill='none' stroke='#f5d88c' opacity='.22' />
-      <circle
-        cx='120'
-        cy='108'
-        r='98'
-        fill='none'
-        stroke='#f5d88c'
-        strokeDasharray='1 5'
-        opacity='.45'
-      />
-      <path d='M120 23l3.2 9 9.5.3-7.6 5.8 2.7 9.2-7.8-5.4-7.8 5.4 2.7-9.2-7.6-5.8 9.5-.3z' />
       {[false, true].map(mirror => (
         <g key={String(mirror)} transform={mirror ? 'translate(240 0) scale(-1 1)' : undefined}>
           <path
             d='M132 190 Q119 183 106 181 A74 74 0 0 1 64 60'
             fill='none'
-            stroke='#f5d88c'
+            stroke='currentColor'
             strokeWidth='2'
           />
           {Array.from({ length: 9 }, (_, i) => (
@@ -44,15 +33,14 @@ function Laurel() {
       ))}
       <text
         x='120'
-        y='137'
+        y='143'
         textAnchor='middle'
         fontFamily='Georgia,serif'
         fontWeight='bold'
-        fontSize='86'
+        fontSize='96'
       >
         1
       </text>
-      <path d='M107 153h26' stroke='#f5d88c' strokeWidth='2' />
     </Box>
   )
 }
@@ -60,92 +48,72 @@ function Laurel() {
 export default function RecognitionSection() {
   const { t } = useTranslation()
   return (
-    <Box component='section' aria-labelledby='research-heading' px={4} py={{ xs: 6, md: 12 }}>
-      <Stack
-        maxWidth={HOME_CONTAINER_WIDTH}
-        mx='auto'
-        alignItems='center'
-        direction={{ xs: 'column', md: 'row' }}
-        gap={{ xs: 4, md: 12 }}
+    <Box
+      component='section'
+      aria-labelledby='research-heading'
+      sx={{ bgcolor: '#f3f3f3', color: '#101010', borderBlock: '1px solid #c8c8c8', px: 4 }}
+    >
+      <Box
         sx={{
-          borderRadius: '28px',
-          px: { xs: 5, sm: 10, md: 14 },
-          py: { xs: 7, md: 11 },
-          background: 'radial-gradient(ellipse at 12% 0%, #245d48, transparent 65%), #0b3026',
-          color: '#fffdf5',
-          textAlign: { xs: 'center', md: 'left' },
-          '& a:focus-visible': { outline: '3px solid #ffdc83', outlineOffset: 5 },
+          maxWidth: HOME_CONTAINER_WIDTH,
+          mx: 'auto',
+          py: { xs: 4, md: 3 },
+          display: 'grid',
+          alignItems: 'center',
+          gridTemplateColumns: { xs: 'auto minmax(0,1fr)', md: 'auto minmax(0,1fr) auto' },
+          columnGap: { xs: 3, sm: 6, lg: 7 },
+          rowGap: 2,
         }}
       >
         <Laurel />
-        <Stack alignItems={{ xs: 'center', md: 'flex-start' }} gap={4}>
-          <Typography
-            component='p'
-            sx={{
-              fontSize: 12,
-              fontWeight: 700,
-              color: '#f5d88c',
-              letterSpacing: '.14em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {t('home.recognition.source')}
-          </Typography>
+        <Stack gap={1.5}>
           <Typography
             component='h2'
             id='research-heading'
-            variant='h2'
+            variant='h3'
             sx={{
-              fontSize: { xs: 25, md: 34 },
-              lineHeight: 1.15,
-              textWrap: 'balance',
               color: 'inherit',
+              fontSize: { xs: 18, sm: 21, lg: 25 },
+              lineHeight: 1.22,
+              textWrap: 'balance',
             }}
           >
             {t('home.recognition.title')}
           </Typography>
-          <Typography sx={{ fontSize: 17, lineHeight: 1.55, color: '#def0e6', maxWidth: 640 }}>
-            {t('home.recognition.description')}
-          </Typography>
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            alignItems='center'
-            gap={{ xs: 2, sm: 6 }}
-            mt={2}
+          <Typography
+            component='p'
+            sx={{ fontSize: { xs: 13, sm: 15 }, lineHeight: 1.4, color: '#494949' }}
           >
-            <Link
-              href='/learning-hub/state-of-private-voting-2026/'
-              underline='none'
-              sx={{
-                bgcolor: '#f5d88c',
-                color: '#102e23',
-                borderRadius: '26px',
-                px: 5,
-                py: 3,
-                fontSize: 15,
-                fontWeight: 700,
-                lineHeight: 1.4,
-                '&:hover': { bgcolor: '#ffebba', color: '#102e23' },
-              }}
-            >
-              {t('home.recognition.article')} <span aria-hidden='true'>→</span>
-            </Link>
-            <Link
-              href={REPORT}
-              underline='hover'
-              sx={{
-                fontSize: 15,
-                fontWeight: 600,
-                py: 3,
-                color: '#fffdf5',
-                '&:hover': { color: '#f5d88c' },
-              }}
-            >
-              {t('home.recognition.report')} <span aria-hidden='true'>↗</span>
-            </Link>
-          </Stack>
+            {t('home.recognition.source')}
+          </Typography>
         </Stack>
-      </Stack>
+        <Stack
+          sx={{
+            gridColumn: { xs: '1 / -1', sm: '2', md: '3' },
+            alignItems: 'flex-start',
+            flexDirection: { xs: 'column', sm: 'row', md: 'column' },
+            columnGap: 6,
+            '& a': {
+              color: 'inherit',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 1.5,
+              fontSize: { xs: 14, lg: 16 },
+              fontWeight: 500,
+              minHeight: { xs: 40, md: 32 },
+              textUnderlineOffset: '4px',
+              '&:focus-visible': { outline: '2px solid currentColor', outlineOffset: 2 },
+            },
+          }}
+        >
+          <Link href='/learning-hub/state-of-private-voting-2026/' underline='hover'>
+            {t('home.recognition.article')} <span aria-hidden='true'>→</span>
+          </Link>
+          <Link href={REPORT} underline='hover'>
+            {t('home.recognition.report')} <span aria-hidden='true'>↗</span>
+          </Link>
+        </Stack>
+      </Box>
     </Box>
   )
 }
